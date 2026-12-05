@@ -22,38 +22,39 @@
   themes: false;
 }
 
-/* daisyUI theme plugin, with the demo's two themes. Both share one set of
-   roles: base-200 is the page, base-100 the panels and fields, base-300 the
-   lines between them; primary is the one accent, for primary actions,
-   links, selection and focus; success, info, warning and error only ever
-   carry a state (online, syncing, offline, refused). The neutrals are
-   tinted towards the accent's hue. */
+/* The demo's two themes share one set of roles. base-200 is the paper of the
+   page, base-100 the surface of the live example and of the fields, base-300
+   the hairlines; base-content is the ink. primary is the one accent, a deep
+   muted plum, for links, the current page, primary buttons, selection and
+   focus. success, info, warning and error only ever carry a state (online,
+   syncing, offline, refused). The neutrals are warm. Light is the default:
+   documentation read on a desktop in daylight. */
 @plugin "../vendor/daisyui-theme" {
   name: "light";
   default: true;
   prefersdark: false;
   color-scheme: "light";
-  --color-base-100: oklch(99.5% 0.002 285);
-  --color-base-200: oklch(96.9% 0.004 285);
-  --color-base-300: oklch(90.6% 0.008 285);
-  --color-base-content: oklch(24% 0.018 285);
-  --color-primary: oklch(48% 0.19 285);
-  --color-primary-content: oklch(98.5% 0.01 285);
-  --color-secondary: oklch(42% 0.03 285);
-  --color-secondary-content: oklch(98.5% 0.005 285);
-  --color-accent: oklch(48% 0.19 285);
-  --color-accent-content: oklch(98.5% 0.01 285);
-  --color-neutral: oklch(30% 0.022 285);
-  --color-neutral-content: oklch(97.5% 0.005 285);
-  --color-info: oklch(50% 0.15 250);
-  --color-info-content: oklch(98.5% 0.01 250);
-  --color-success: oklch(50% 0.12 155);
-  --color-success-content: oklch(98.5% 0.02 155);
-  --color-warning: oklch(53% 0.12 60);
+  --color-base-100: oklch(99.4% 0.003 85);
+  --color-base-200: oklch(97.7% 0.006 85);
+  --color-base-300: oklch(89.5% 0.009 80);
+  --color-base-content: oklch(23% 0.012 65);
+  --color-primary: oklch(42% 0.13 305);
+  --color-primary-content: oklch(98.5% 0.01 305);
+  --color-secondary: oklch(47% 0.014 70);
+  --color-secondary-content: oklch(98.5% 0.005 85);
+  --color-accent: oklch(42% 0.13 305);
+  --color-accent-content: oklch(98.5% 0.01 305);
+  --color-neutral: oklch(30% 0.012 65);
+  --color-neutral-content: oklch(97.5% 0.005 85);
+  --color-info: oklch(47% 0.12 245);
+  --color-info-content: oklch(98.5% 0.01 245);
+  --color-success: oklch(47% 0.11 150);
+  --color-success-content: oklch(98.5% 0.02 150);
+  --color-warning: oklch(49% 0.11 65);
   --color-warning-content: oklch(98.5% 0.02 80);
-  --color-error: oklch(51% 0.19 27);
+  --color-error: oklch(49% 0.17 27);
   --color-error-content: oklch(98.5% 0.01 27);
-  --radius-selector: 0.375rem;
+  --radius-selector: 0.25rem;
   --radius-field: 0.375rem;
   --radius-box: 0.5rem;
   --size-selector: 0.25rem;
@@ -68,27 +69,27 @@
   default: false;
   prefersdark: true;
   color-scheme: "dark";
-  --color-base-100: oklch(24% 0.014 285);
-  --color-base-200: oklch(19.5% 0.012 285);
-  --color-base-300: oklch(33% 0.018 285);
-  --color-base-content: oklch(93% 0.008 285);
-  --color-primary: oklch(75% 0.13 285);
-  --color-primary-content: oklch(20% 0.04 285);
-  --color-secondary: oklch(80% 0.03 285);
-  --color-secondary-content: oklch(20% 0.02 285);
-  --color-accent: oklch(75% 0.13 285);
-  --color-accent-content: oklch(20% 0.04 285);
-  --color-neutral: oklch(36% 0.02 285);
-  --color-neutral-content: oklch(96% 0.005 285);
-  --color-info: oklch(77% 0.11 245);
+  --color-base-100: oklch(22.5% 0.008 70);
+  --color-base-200: oklch(19.2% 0.007 70);
+  --color-base-300: oklch(32% 0.01 70);
+  --color-base-content: oklch(92.5% 0.008 80);
+  --color-primary: oklch(76% 0.11 305);
+  --color-primary-content: oklch(20% 0.04 305);
+  --color-secondary: oklch(72% 0.012 75);
+  --color-secondary-content: oklch(20% 0.01 70);
+  --color-accent: oklch(76% 0.11 305);
+  --color-accent-content: oklch(20% 0.04 305);
+  --color-neutral: oklch(36% 0.012 70);
+  --color-neutral-content: oklch(96% 0.005 80);
+  --color-info: oklch(76% 0.1 245);
   --color-info-content: oklch(20% 0.04 245);
-  --color-success: oklch(78% 0.13 155);
-  --color-success-content: oklch(20% 0.04 155);
-  --color-warning: oklch(82% 0.12 80);
-  --color-warning-content: oklch(22% 0.04 80);
-  --color-error: oklch(72% 0.16 25);
+  --color-success: oklch(77% 0.12 150);
+  --color-success-content: oklch(20% 0.04 150);
+  --color-warning: oklch(80% 0.11 75);
+  --color-warning-content: oklch(22% 0.04 75);
+  --color-error: oklch(72% 0.15 25);
   --color-error-content: oklch(20% 0.04 25);
-  --radius-selector: 0.375rem;
+  --radius-selector: 0.25rem;
   --radius-field: 0.375rem;
   --radius-box: 0.5rem;
   --size-selector: 0.25rem;
@@ -96,6 +97,98 @@
   --border: 1px;
   --depth: 0;
   --noise: 0;
+}
+
+/* The tokens daisyUI has no role for: the sidebar's paper, a step darker
+   than the page; muted ink (4.5:1 or more on every surface); the border of a
+   control (3:1 or more); the one shadow, for the open menu and the update
+   notice; the scrollbars; the backdrop of the open menu. */
+:root,
+[data-theme="light"] {
+  --side: oklch(96.2% 0.008 82);
+  --muted: oklch(47% 0.014 70);
+  --control: oklch(62% 0.012 75);
+  --shadow-overlay: 0 12px 28px -10px oklch(28% 0.03 60 / 0.3), 0 2px 6px -2px oklch(28% 0.03 60 / 0.12);
+  --scroll-thumb: oklch(23% 0.012 65 / 0.3);
+  --backdrop: oklch(23% 0.012 65 / 0.2);
+}
+[data-theme="dark"] {
+  --side: oklch(17% 0.007 70);
+  --muted: oklch(72% 0.012 75);
+  --control: oklch(52% 0.012 75);
+  --shadow-overlay: 0 12px 28px -10px oklch(0% 0 0 / 0.6), 0 2px 6px -2px oklch(0% 0 0 / 0.4);
+  --scroll-thumb: oklch(92.5% 0.008 80 / 0.25);
+  --backdrop: oklch(0% 0 0 / 0.45);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --side: oklch(17% 0.007 70);
+    --muted: oklch(72% 0.012 75);
+    --control: oklch(52% 0.012 75);
+    --shadow-overlay: 0 12px 28px -10px oklch(0% 0 0 / 0.6), 0 2px 6px -2px oklch(0% 0 0 / 0.4);
+    --scroll-thumb: oklch(92.5% 0.008 80 / 0.25);
+    --backdrop: oklch(0% 0 0 / 0.45);
+  }
+}
+
+/* Source Sans 3 for text, Source Code Pro for code and data: self-hosted
+   variable fonts from priv/static/fonts (OFL, licence texts beside them). The
+   root layout preloads the two regular Latin files. */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/source-code-pro-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/source-code-pro-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@theme inline {
+  --color-muted: var(--muted);
 }
 
 /* Add variants based on LiveView classes */
@@ -109,8 +202,6 @@
 /* Make LiveView wrapper divs transparent for layout */
 [data-phx-session], [data-phx-teleported-src] { display: contents }
 
-/* This file is for your main application CSS */
-
 /* Reserve the scrollbar's space, so the map keeps its width when the table
    grows or empties. This is layout stability, not echo suppression: without
    it, the scrollbar appearing or disappearing resizes the map, which moves the
@@ -118,143 +209,773 @@
    rows can toggle the scrollbar again. */
 html { scrollbar-gutter: stable; }
 
-/* The page is base-200; panels sit on it in base-100. */
 :root, [data-theme] { --root-bg: var(--color-base-200); }
 
+/* ---------------------------------------------------------------------------
+   The parts the browser draws, from the palette: text, selection, caret,
+   focus, links, scrollbars, code.
+   ------------------------------------------------------------------------ */
 @layer base {
+  html {
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
   body {
     background-color: var(--color-base-200);
     color: var(--color-base-content);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-kerning: normal;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  ::selection { background-color: color-mix(in oklab, var(--color-primary) 28%, transparent); }
-  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-  code, kbd { font-family: var(--font-mono); font-size: 0.85em; }
+  /* Light ink on a dark surface reads thinner: a touch more space. */
+  [data-theme="dark"] body { letter-spacing: 0.006em; }
+  ::selection { background-color: color-mix(in oklab, var(--color-primary) 24%, transparent); }
+  input, textarea { caret-color: var(--color-primary); }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  code, kbd, samp { font-family: var(--font-mono); font-size: 0.875em; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
 }
 
-/* A bordered surface on the page: the work areas and the side panel. Its
-   direct sections are divided by a line. */
-.panel {
-  border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background-color: var(--color-base-100);
-}
-.panel-section { padding: 0.875rem 1rem; }
-.panel-section + .panel-section { border-top: 1px solid var(--color-base-300); }
-.panel-title { font-size: 0.875rem; font-weight: 600; line-height: 1.25rem; }
-
-/* Label and value pairs of a panel: counters, the selected feature. */
-.readout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; font-size: 0.875rem; }
-.readout dt { color: color-mix(in oklab, var(--color-base-content) 72%, transparent); }
-.readout dd { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
-
-/* An identifier of the library's API, in the page headers and the overview. */
-.api {
-  display: inline-block;
-  border: 1px solid var(--color-base-300);
-  border-radius: 0.25rem;
-  background-color: var(--color-base-100);
-  padding: 0 0.375rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-  white-space: nowrap;
+/* Unlayered, so that daisyUI's controls take the same ring. */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
-/* A state the library exposes (connection, sync), drawn by the hooks: the
-   dot and the text take the colour of `data-state`. */
-.state-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 500;
-  --state-color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
-  color: var(--state-color);
-}
-.state-label::before {
-  content: "";
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background-color: currentColor;
-}
-.state-label:is([data-state="online"], [data-state="synced"]) { --state-color: var(--color-success); }
-.state-label:is([data-state="syncing"], [data-state="connecting"]) { --state-color: var(--color-info); }
-.state-label:is([data-state="offline"], [data-state="waiting"]) { --state-color: var(--color-warning); }
+/* ---------------------------------------------------------------------------
+   The site: the navigation beside the page from lg (64rem), a bar with a
+   Menu button above it below that.
+   ------------------------------------------------------------------------ */
+@layer components {
+  .site { min-height: 100dvh; }
 
-/* Fields take the accent when focused, like every other focus ring. */
-:is(.input, .textarea, .select):is(:focus, :focus-within) { --input-color: var(--color-primary); }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background-color: var(--side);
+  }
+  .site-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+  .site-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-base-content);
+    text-decoration: none;
+  }
+  .site-name:hover { color: var(--color-primary); }
+  .site-version {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
 
-/* A notice inside a panel: a refused change, a conflict, a deleted note. */
-.notice {
-  border: 1px solid var(--notice-color, var(--color-base-300));
-  border-radius: var(--radius-field);
-  background-color: color-mix(in oklab, var(--notice-color, var(--color-base-300)) 10%, var(--color-base-100));
-  padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
-  color: var(--color-base-content);
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 2.25rem;
+    margin-left: auto;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--control);
+    border-radius: var(--radius-field);
+    background-color: var(--color-base-100);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease-out;
+  }
+  .menu-button:hover { background-color: var(--color-base-200); }
+
+  .site-nav { padding: 0.25rem 0.75rem 1.5rem; }
+  .nav-group + .nav-group { margin-top: 1.25rem; }
+  .nav-group-label {
+    padding: 0 0.625rem 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .nav-link {
+    display: block;
+    padding: 0.3125rem 0.625rem;
+    border-radius: var(--radius-field);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--color-base-content);
+    text-decoration: none;
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .nav-link:hover { background-color: color-mix(in oklab, var(--color-base-content) 6%, transparent); }
+  .nav-link[aria-current="page"] {
+    color: var(--color-primary);
+    background-color: color-mix(in oklab, var(--color-primary) 10%, transparent);
+    font-weight: 600;
+  }
+
+  .site-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1rem 1.25rem 1.25rem;
+    border-top: 1px solid var(--color-base-300);
+  }
+  .site-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; }
+  .site-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--color-base-content);
+    text-decoration: none;
+  }
+  .site-link:hover { color: var(--color-primary); text-decoration: underline; }
+  .site-link > [class*="hero-"] { color: var(--muted); }
+
+  /* The theme switch: three buttons and a thumb under the chosen one. */
+  .theme-toggle {
+    position: relative;
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 0.125rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: 9999px;
+    background-color: var(--color-base-200);
+  }
+  .theme-toggle-thumb {
+    position: absolute;
+    inset-block: 0.125rem;
+    left: 0.125rem;
+    width: calc((100% - 0.25rem) / 3);
+    border: 1px solid var(--color-base-300);
+    border-radius: 9999px;
+    background-color: var(--color-base-100);
+    transition: left 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-theme="light"] .theme-toggle-thumb { left: calc(0.125rem + (100% - 0.25rem) / 3); }
+  [data-theme="dark"] .theme-toggle-thumb { left: calc(0.125rem + 2 * (100% - 0.25rem) / 3); }
+  [data-theme-source="system"] .theme-toggle-thumb { left: 0.125rem; }
+  .theme-toggle-button {
+    position: relative;
+    display: flex;
+    padding: 0.4375rem;
+    border-radius: 9999px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 150ms ease-out;
+  }
+  .theme-toggle-button:hover { color: var(--color-base-content); }
+  [data-theme-source="system"] .theme-toggle-button[data-phx-theme="system"],
+  [data-theme-source="user"][data-theme="light"] .theme-toggle-button[data-phx-theme="light"],
+  [data-theme-source="user"][data-theme="dark"] .theme-toggle-button[data-phx-theme="dark"] {
+    color: var(--color-base-content);
+  }
+
+  /* The flash messages: full-border tinted notices with an icon. */
+  .flash {
+    padding: 0.5rem 0.625rem;
+    border: 1px solid color-mix(in oklab, var(--flash-color) 45%, var(--color-base-100));
+    border-radius: var(--radius-box);
+    background-color: color-mix(in oklab, var(--flash-color) 10%, var(--color-base-100));
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-base-content);
+    cursor: pointer;
+  }
+  .flash-body { display: flex; align-items: flex-start; gap: 0.5rem; }
+  .flash-info { --flash-color: var(--color-info); }
+  .flash-error { --flash-color: var(--color-error); }
+  .flash-icon { flex: none; width: 1.125rem; height: 1.125rem; margin-top: 0.0625rem; color: var(--flash-color); }
+  .flash-title { font-weight: 600; }
+  .flash-message { display: flex; align-items: center; color: var(--muted); }
+  .flash-close { flex: none; display: flex; padding: 0.125rem; color: var(--muted); cursor: pointer; }
+  .flash-close:hover { color: var(--color-base-content); }
 }
-.notice-error { --notice-color: var(--color-error); }
-.notice-warning { --notice-color: var(--color-warning); }
 
-/* A quiet secondary button: the panel's surface with a line around it. */
-.btn.btn-line {
-  --btn-color: var(--color-base-100);
-  --btn-border: var(--color-base-300);
-  --btn-shadow: none;
-  font-weight: 500;
+/* Below lg: a bar; the navigation is a popover panel from the left. */
+@media (width < 64rem) {
+  .site-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 3.5rem;
+    padding-inline: 1rem;
+    border-bottom: 1px solid var(--color-base-300);
+  }
+  .site-menu {
+    position: fixed;
+    inset: 3.5rem auto 0 0;
+    width: min(18rem, 100vw - 3rem);
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0.75rem 0 0;
+    border: 0;
+    border-right: 1px solid var(--color-base-300);
+    background-color: var(--side);
+    color: var(--color-base-content);
+    box-shadow: var(--shadow-overlay);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    flex-direction: column;
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 180ms ease-out, translate 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      overlay 180ms allow-discrete, display 180ms allow-discrete;
+  }
+  .site-menu:popover-open { display: flex; }
+  .site-menu:not(:popover-open) { opacity: 0; translate: -0.75rem 0; }
+  @starting-style {
+    .site-menu:popover-open { opacity: 0; translate: -0.75rem 0; }
+  }
+  .site-menu::backdrop { background-color: var(--backdrop); }
+  .site-nav { flex: 1 0 auto; }
+
+  /* Over the brand, never over the Menu button. */
+  .flash-group {
+    position: absolute;
+    inset: 0 7rem 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.375rem 0 0.375rem 0.5rem;
+    pointer-events: none;
+  }
+  .flash-group .flash {
+    pointer-events: auto;
+    padding-block: 0.3125rem;
+    background-color: color-mix(in oklab, var(--flash-color) 12%, var(--side));
+  }
+  .flash-group .flash-body { align-items: center; }
+  .flash-group .flash-title, .flash-group .flash-message { font-size: 0.8125rem; line-height: 1.3; }
 }
-.btn.btn-line:hover { --btn-border: color-mix(in oklab, var(--color-base-content) 25%, transparent); }
 
-/* The colour key of a map layer, as the map draws it (map_hook.js and
-   DemoWeb.PlacesLive). */
-.swatch {
-  display: inline-block;
-  flex: none;
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 9999px;
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-base-content) 25%, transparent);
+/* From lg: the sidebar. The popover takes no box of its own, so its nav and
+   foot are rows of the sidebar, with the flash messages between them. */
+@media (width >= 64rem) {
+  .site { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
+  .site-header {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    border-right: 1px solid var(--color-base-300);
+  }
+  .site-brand { padding: 1.375rem 1.25rem 1.125rem 1.375rem; }
+  .menu-button { display: none; }
+  .site-menu { display: contents; }
+  .site-nav { order: 1; flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  .flash-group { order: 2; display: flex; flex-direction: column; gap: 0.5rem; padding: 0 0.75rem 0.75rem; }
+  .flash-group:not(:has(.flash:not([hidden]))) { padding: 0; }
+  .site-foot { order: 3; }
 }
 
-/* The page navigation: a row of links, the current one marked. Below the
-   small breakpoint it scrolls sideways rather than wrapping. */
-.nav-link {
-  display: inline-flex;
-  align-items: center;
-  height: 2rem;
-  padding-inline: 0.625rem;
-  border-radius: var(--radius-field);
-  font-size: 0.875rem;
-  white-space: nowrap;
-  color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
-  transition: background-color 150ms ease-out, color 150ms ease-out;
-}
-.nav-link:hover { color: var(--color-base-content); background-color: var(--color-base-200); }
-.nav-link[aria-current="page"] {
-  color: var(--color-primary);
-  background-color: color-mix(in oklab, var(--color-primary) 10%, transparent);
-  font-weight: 600;
+/* ---------------------------------------------------------------------------
+   A page: title, lede, "Try it", the live example, "In this example".
+   ------------------------------------------------------------------------ */
+@layer components {
+  .doc {
+    min-width: 0;
+    max-width: 66rem;
+    padding: 1.75rem 1rem 4rem;
+  }
+  .doc-wide { max-width: none; }
+  @media (width >= 40rem) {
+    .doc { padding: 2.5rem 2rem 5rem; }
+  }
+  @media (width >= 80rem) {
+    .doc { padding-inline: 3.5rem; }
+  }
+
+  .doc-title {
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .lede {
+    max-width: 68ch;
+    margin-top: 0.75rem;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    color: color-mix(in oklab, var(--color-base-content) 86%, var(--color-base-200));
+  }
+  .lede a, .doc-note a, .prose-text a, .calls a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
+  }
+  :is(.lede, .doc-note, .prose-text, .calls) a:hover { text-decoration-color: currentColor; }
+
+  .doc-section { margin-top: 2.75rem; }
+  .doc-heading {
+    margin-bottom: 0.75rem;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .prose-text { max-width: 68ch; }
+
+  .try-steps {
+    max-width: 68ch;
+    padding-left: 1.5rem;
+    list-style: decimal;
+  }
+  .try-steps > li { padding-left: 0.25rem; }
+  .try-steps > li + li { margin-top: 0.375rem; }
+  .try-steps > li::marker {
+    color: var(--muted);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .try-steps strong { font-weight: 600; }
+  .doc-note { max-width: 68ch; margin-top: 0.875rem; color: var(--muted); }
+
+  /* "In this example": the call, then what it does here, a hairline between rows. */
+  .calls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 82ch;
+    border-bottom: 1px solid var(--color-base-300);
+  }
+  .calls-row { display: contents; }
+  .calls dt { padding-top: 0.75rem; border-top: 1px solid var(--color-base-300); }
+  .calls dd { padding-bottom: 0.75rem; }
+  .calls dt code { font-size: 0.875rem; font-weight: 600; }
+  @media (width >= 40rem) {
+    .calls { grid-template-columns: max-content minmax(0, 1fr); }
+    .calls :is(dt, dd) { padding-block: 0.6875rem; border-top: 1px solid var(--color-base-300); }
+    .calls dt { padding-right: 2rem; }
+    .calls dt code { line-height: 1.6; }
+  }
+
+  /* The overview: the pages as a plain list, grouped as in the navigation. */
+  .index-list { max-width: 82ch; border-top: 1px solid var(--color-base-300); }
+  .index-entry {
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-base-300);
+  }
+  @media (width >= 40rem) {
+    .index-entry { grid-template-columns: 12rem minmax(0, 1fr); }
+  }
+  .index-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; }
+  @media (width >= 40rem) {
+    .index-name { flex-direction: column; }
+  }
+  .index-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  .index-title:hover { text-decoration: underline; }
+  .index-path { font-size: 0.8125rem; color: var(--muted); }
+  .index-body > * + * { margin-top: 0.375rem; }
+  .index-calls { font-size: 0.875rem; color: var(--muted); }
+  .index-calls code { font-size: 0.8125rem; color: var(--color-base-content); white-space: nowrap; }
+
+  .prose-text code, .doc-note code {
+    padding: 0.0625rem 0.3125rem;
+    border-radius: 0.25rem;
+    background-color: color-mix(in oklab, var(--color-base-content) 7%, transparent);
+  }
 }
 
-/* Tables of the map pages: numbers aligned, a selected row (data-store-class
-   and the client table's SELECTED_CLASSES) tinted with the accent. */
-.data-table { font-variant-numeric: tabular-nums; }
-.data-table :is(th, td):last-child:not([colspan]) { text-align: right; }
-.data-table tbody tr[data-feature-id], .data-table tbody tr[data-place-id] { cursor: pointer; }
+/* ---------------------------------------------------------------------------
+   The live example: the one framed container of a page. Its parts are grid
+   items placed by class; rules, not boxes, separate them.
+   ------------------------------------------------------------------------ */
+@layer components {
+  .example {
+    --state-width: 18rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "label  controls"
+      "notice notice"
+      "main   main"
+      "state  state"
+      "below  below";
+    margin-top: 2.25rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: 0.625rem;
+    background-color: var(--color-base-100);
+    overflow: clip;
+  }
+  /* The header row, across every column whatever fills it. */
+  .example::before {
+    content: "";
+    grid-row: 1;
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--color-base-300);
+    background-color: var(--color-base-200);
+  }
+  .example-label {
+    grid-area: label;
+    align-self: center;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .example-controls {
+    grid-area: controls;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.375rem 1rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+    font-size: 0.9375rem;
+  }
+  .example-status { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+  .example-notice { grid-area: notice; margin: 1rem 1rem 0; }
+  .example-main { grid-area: main; min-width: 0; }
+  .example-state {
+    grid-area: state;
+    min-width: 0;
+    border-top: 1px solid var(--color-base-300);
+    font-size: 0.9375rem;
+  }
+  .example-below { grid-area: below; min-width: 0; border-top: 1px solid var(--color-base-300); }
 
+  /* Parts of the example itself, one under the other. */
+  .example-main > * + * { border-top: 1px solid var(--color-base-300); }
+  .example-part, .example-form { padding: 1rem; }
+  .example-form .state-heading { margin-bottom: 0.625rem; }
+  .example-rows > li + li { border-top: 1px solid var(--color-base-300); }
+  .example-rows:not(:empty) { border-top: 1px solid var(--color-base-300); }
+
+  .example-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-base-300);
+    font-size: 0.9375rem;
+  }
+  .example-caption [data-role="timing"] { font-size: 0.875rem; color: var(--muted); }
+
+  .example-map { position: relative; height: max(18rem, 60dvh); background-color: var(--color-base-200); }
+  .log-list {
+    position: relative;
+    height: max(18rem, 70dvh);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  .log-list:focus-visible { outline-offset: -2px; }
+  .table-scroll { overflow-x: auto; scrollbar-width: thin; }
+
+  .field-text {
+    display: block;
+    width: 100%;
+    margin-top: 0.625rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--control);
+    border-radius: var(--radius-field);
+    background-color: var(--color-base-100);
+    font-size: 1rem;
+    line-height: 1.6;
+    resize: vertical;
+    scrollbar-width: thin;
+    transition: border-color 150ms ease-out;
+  }
+  .field-text:focus-visible { border-color: var(--color-primary); }
+  .field-text:disabled { background-color: var(--color-base-200); color: var(--muted); cursor: progress; }
+  .field-text::placeholder { color: var(--muted); opacity: 1; }
+  .counter-value {
+    margin-left: 0.375rem;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* On a phone the header row takes two lines: the label, then the controls. */
+@media (width < 40rem) {
+  .example {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "label" "controls" "notice" "main" "state" "below";
+  }
+  .example::before { grid-row: 1 / 3; }
+  .example-label { padding-bottom: 0; }
+  .example-controls {
+    justify-content: space-between;
+    min-height: 0;
+    padding: 0.375rem 1rem 0.75rem;
+  }
+  .example-status { text-align: left; }
+}
+
+@media (width >= 48rem) {
+  .example:has(.example-state) {
+    grid-template-columns: auto minmax(0, 1fr) var(--state-width);
+    grid-template-areas:
+      "label  controls controls"
+      "notice notice   state"
+      "main   main     state"
+      "below  below    state";
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .example:has(.example-state) .example-notice { margin-right: 1rem; }
+  .example-state { border-top: 0; border-left: 1px solid var(--color-base-300); }
+  .example-tall .example-map { height: clamp(22rem, 100dvh - 9rem, 60rem); }
+  .example-tall .log-list { height: clamp(22rem, 100dvh - 9rem, 60rem); }
+}
+@media (width >= 80rem) {
+  .example-tall { --state-width: 20rem; }
+}
+
+/* ---------------------------------------------------------------------------
+   The library's state: headed sections divided by hairlines, label and value
+   pairs, states drawn by the hooks.
+   ------------------------------------------------------------------------ */
+@layer components {
+  .state-section { padding: 1rem 1.25rem; }
+  .state-section + .state-section { border-top: 1px solid var(--color-base-300); }
+  .state-section > * + * { margin-top: 0.75rem; }
+  .state-heading { font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+  .state-section > .state-heading + * { margin-top: 0.5rem; }
+
+  /* Label and value pairs: counters, the selected feature. */
+  .readout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+    font-size: 0.9375rem;
+  }
+  .readout dt { color: var(--muted); }
+  .readout dd {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.7;
+  }
+
+  .layer-list > * + * { margin-top: 0.375rem; }
+  .layer-toggle { display: flex; align-items: center; gap: 0.625rem; }
+  label.layer-toggle { cursor: pointer; }
+
+  /* The colour key of a map layer, as the map draws it (map_hook.js and
+     DemoWeb.PlacesLive). */
+  .swatch {
+    display: inline-block;
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-base-content) 25%, transparent);
+  }
+
+  /* A state the library exposes (connection, sync), drawn by the hooks: the
+     dot and the text take the colour of `data-state`. */
+  .state-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    --state-color: var(--muted);
+    color: var(--state-color);
+  }
+  .state-label::before {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: currentColor;
+  }
+  .state-label:is([data-state="online"], [data-state="synced"]) { --state-color: var(--color-success); }
+  .state-label:is([data-state="syncing"], [data-state="connecting"]) { --state-color: var(--color-info); }
+  .state-label:is([data-state="offline"], [data-state="waiting"]) { --state-color: var(--color-warning); }
+
+  /* A notice: a refused change, a conflict, a deleted note, what the server
+     read. A full border, a tint and an icon; the hooks write the text of its
+     paragraph and hide it, which hides the notice. */
+  .notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid color-mix(in oklab, var(--notice-color) 45%, var(--color-base-100));
+    border-radius: var(--radius-field);
+    background-color: color-mix(in oklab, var(--notice-color) 9%, var(--color-base-100));
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-base-content);
+  }
+  .notice:has(> p[hidden]) { display: none; }
+  .notice-icon { flex: none; width: 1.125rem; height: 1.125rem; margin-top: 0.125rem; color: var(--notice-color); }
+  .notice-error { --notice-color: var(--color-error); }
+  .notice-warning { --notice-color: var(--color-warning); }
+  .notice-info { --notice-color: var(--color-info); }
+
+}
+
+/* ---------------------------------------------------------------------------
+   daisyUI's controls, which the templates and the hooks name, in the
+   palette. In the utilities layer, above daisyUI's own; set through daisyUI's
+   variables where it has one, so Tailwind utilities on an element still win.
+   ------------------------------------------------------------------------ */
+@layer utilities {
+  .btn {
+    --radius-field: 0.375rem;
+    transition-duration: 150ms;
+  }
+  .btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .btn.btn-sm { --size: 2.25rem; --fontsize: 0.9375rem; --btn-p: 0.875rem; }
+  /* Rename, Remove, Retry and Discard in a row: at the size of its text. */
+  .example-rows .btn.btn-sm { --size: 2rem; --fontsize: 0.875rem; }
+  .btn.btn-primary:hover { --btn-bg: color-mix(in oklab, var(--color-primary) 88%, var(--color-base-content)); }
+  /* A quiet secondary button: the surface with a control's border. */
+  .btn.btn-line {
+    --btn-color: var(--color-base-100);
+    --btn-bg: var(--color-base-100);
+    --btn-fg: var(--color-base-content);
+    --btn-border: color-mix(in oklab, var(--control) 70%, var(--color-base-100));
+    --btn-shadow: none;
+    font-weight: 600;
+  }
+  .btn.btn-line:hover { --btn-bg: var(--color-base-200); --btn-border: var(--control); }
+  .btn.btn-danger { --btn-fg: var(--color-error); }
+  .btn.btn-danger:hover {
+    --btn-bg: color-mix(in oklab, var(--color-error) 8%, var(--color-base-100));
+    --btn-border: color-mix(in oklab, var(--color-error) 50%, var(--color-base-100));
+  }
+  .btn.btn-ghost:hover { --btn-bg: color-mix(in oklab, var(--color-base-content) 7%, transparent); }
+  .btn:is(:disabled, [disabled]) {
+    --btn-fg: var(--muted);
+    --btn-border: transparent;
+    background-color: color-mix(in oklab, var(--color-base-content) 7%, transparent);
+  }
+  /* Waiting for the server's answer to a phx-click. */
+  .btn.phx-click-loading { opacity: 0.65; cursor: progress; }
+
+  .input {
+    --input-color: var(--control);
+    --font-size: 1rem;
+    background-color: var(--color-base-100);
+  }
+  .input.input-sm { --size: 2.25rem; }
+  :is(.input, .textarea, .select):is(:focus, :focus-within) { --input-color: var(--color-primary); }
+  .input:is(:disabled, [disabled]), fieldset:disabled .input {
+    background-color: var(--color-base-200);
+    border-color: color-mix(in oklab, var(--control) 50%, var(--color-base-200));
+    cursor: progress;
+  }
+  .input::placeholder, .input input::placeholder { color: var(--muted); opacity: 1; }
+
+  .checkbox {
+    --input-color: var(--control);
+    border-color: var(--control);
+    background-color: var(--color-base-100);
+  }
+  .checkbox.checkbox-sm { --size: 1.125rem; }
+  .checkbox:checked {
+    --input-color: var(--color-primary);
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+  .checkbox:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+  .badge.badge-soft {
+    height: 1.375rem;
+    padding-inline: 0.5rem;
+    border-color: color-mix(in oklab, var(--badge-color) 45%, var(--color-base-100));
+    background-color: color-mix(in oklab, var(--badge-color) 10%, var(--color-base-100));
+    color: var(--badge-color);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  /* The tables of the map pages. Zero specificity: a utility on a cell (the
+     empty row's padding) still wins. */
+  :where(.table.data-table) { font-variant-numeric: tabular-nums; border-radius: 0; }
+  :where(.data-table) :where(th, td) { padding: 0.5rem 1rem; border-bottom: 1px solid var(--color-base-300); }
+  :where(.data-table) :where(td) { font-size: 0.9375rem; }
+  :where(.data-table) :where(th) { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+  :where(.data-table) :where(tbody tr:last-child td) { border-bottom: 0; }
+  /* The id and the number of a row are data: set in Source Code Pro. */
+  :where(.data-table) :where(td:is(:first-child, :last-child):not([colspan])) {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+  .data-table :is(th, td):last-child:not([colspan]) { text-align: right; }
+  .data-table tbody tr[data-feature-id], .data-table tbody tr[data-place-id] { cursor: pointer; }
+  .data-table tbody tr { transition: background-color 120ms ease-out; }
+}
+
+/* ---------------------------------------------------------------------------
+   Outside the LiveView (root layout): the offline banner and the notice of a
+   new version of the service worker.
+   ------------------------------------------------------------------------ */
 /* live_slice's offline mount: while hooks run on a page the LiveView has not
    joined (a page served by the service worker without a server), the root
    element carries data-live-slice-offline. The banner says so, and the
    "disconnected" and "server error" notices of the flash group, which say
    the same less precisely, stay hidden. */
-#offline-banner { display: none; }
-[data-live-slice-offline] #offline-banner { display: block; }
+#offline-banner {
+  display: none;
+  --notice-color: var(--color-warning);
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-warning) 45%, var(--color-base-200));
+  background-color: color-mix(in oklab, var(--color-warning) 12%, var(--color-base-200));
+  font-size: 0.9375rem;
+}
+[data-live-slice-offline] #offline-banner { display: flex; }
+/* Beside the sidebar the banner is one line that stays in view, and the
+   sidebar starts under it, so its foot is never pushed off the screen. */
+@media (width >= 64rem) {
+  #offline-banner { position: sticky; top: 0; z-index: 40; height: 2.625rem; white-space: nowrap; }
+  [data-live-slice-offline] .site-header { top: 2.625rem; height: calc(100dvh - 2.625rem); }
+}
 [data-live-slice-offline] #client-error,
 [data-live-slice-offline] #server-error { display: none !important; }
 
+#sw-update {
+  --notice-color: var(--color-info);
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.625rem 0.625rem 0.625rem 0.875rem;
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+  background-color: var(--color-base-100);
+  box-shadow: var(--shadow-overlay);
+  font-size: 0.9375rem;
+}
+#sw-update[hidden] { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  .nav-link { transition: none; }
+  *, *::before, *::after, ::backdrop {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

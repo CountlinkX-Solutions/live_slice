@@ -48,7 +48,7 @@ import {TaskFormHook, TaskListHook, TaskStatusHook} from "./tasks_hooks.js"
 import {createNotes} from "./notes_store.js"
 import {NoteChecklistHook, NoteCounterHook, NoteStatusHook, NoteTextHook} from "./notes_hooks.js"
 import {SERVICE_WORKER_URL, setupServiceWorker} from "./offline.js"
-import {revealCurrentLink} from "./nav.js"
+import {closeMenuOnNavigate} from "./nav.js"
 
 // The bundle has no import.meta.url, so tell maplibre-gl where its worker is
 // (copied there by the maplibre_worker esbuild profile).
@@ -120,15 +120,14 @@ const liveSocket = new LiveSocket("/live", Socket, {
 })
 
 // Show progress bar on live navigation and form submits
-topbar.config({barColors: {0: "#29d"}, shadowColor: "rgba(0, 0, 0, .3)"})
+// The accent, at a lightness that reads on the light and the dark theme.
+topbar.config({barColors: {0: "#8a5cb8"}, shadowColor: "rgba(0, 0, 0, 0)"})
 window.addEventListener("phx:page-loading-start", _info => offline.active || topbar.show(300))
 window.addEventListener("phx:page-loading-stop", _info => topbar.hide())
 
-// On a phone the header's links scroll sideways: bring the current page's
-// into view, on load and after each live navigation.
-const revealPageLink = () => revealCurrentLink(document.getElementById("page-nav"))
-window.addEventListener("phx:page-loading-stop", revealPageLink)
-revealPageLink()
+// Below the lg breakpoint the navigation is a popover: following one of its
+// links closes it at once, before the next page has loaded.
+closeMenuOnNavigate(document)
 
 // Before connecting: offline, the listed hooks mount at once.
 offline.start(liveSocket)

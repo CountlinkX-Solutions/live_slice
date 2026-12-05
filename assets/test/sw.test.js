@@ -195,6 +195,56 @@ describe("install and activate", () => {
     assert.deepEqual(scope.caches.get(names.pages).urls(), [`${ORIGIN}/tasks`]);
   });
 
+  // A server where nobody is signed in: `/admin` redirects to the sign-in
+  // page, which a request that follows redirects then fetches as well. Other
+  // paths answer with the status (or throw the error) given in `failing`, or
+  // with a page.
+  const signedOut = (failing = {}) => (req) => {
+    const path = new URL(req.url).pathname;
+    if (failing[path] instanceof Error) throw failing[path];
+    if (failing[path]) return html("refused", { status: failing[path] });
+    if (path !== "/admin") return html(`page ${path}`);
+    if (req.redirect === "manual") return withResponseProperties(new Response(null), { type: "opaqueredirect", status: 0 });
+    return withResponseProperties(html("sign-in page"), { redirected: true });
+  };
+
+  test("a page the server redirects is not followed, not kept, and reported as redirected without a warning", async (t) => {
+    const warnings = [];
+    t.mock.method(console, "warn", (...args) => warnings.push(args.join(" ")));
+    const page = fakeWindowClient();
+    const scope = worker({ pages: ["/tasks", "/admin"] }, signedOut(), { windows: [page] });
+
+    await install(scope);
+
+    assert.deepEqual(scope.caches.get(names.pages).urls(), [`${ORIGIN}/tasks`]);
+    assert.equal(page.messages[0].ok, true);
+    assert.deepEqual(page.messages[0].failures, [
+      { url: "/admin", kind: "page", essential: false, status: null, error: "redirected" },
+    ]);
+    assert.deepEqual(warnings, []);
+  });
+
+  test("pages refused or unreachable are still warned about, and a redirected one is left out of the warning", async (t) => {
+    const warnings = [];
+    t.mock.method(console, "warn", (...args) => warnings.push(args.join(" ")));
+    const page = fakeWindowClient();
+    const scope = worker(
+      { pages: ["/admin", "/secret", "/down"] },
+      signedOut({ "/secret": 403, "/down": new TypeError("network error") }),
+      { windows: [page] },
+    );
+
+    await install(scope);
+
+    assert.deepEqual(page.messages[0].failures, [
+      { url: "/admin", kind: "page", essential: false, status: null, error: "redirected" },
+      { url: "/secret", kind: "page", essential: false, status: 403 },
+      { url: "/down", kind: "page", essential: false, status: null, error: "network error" },
+    ]);
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /installed without \/secret \(HTTP 403\), \/down \(network error\)$/);
+  });
+
   test("immediate takes over at once", async () => {
     const scope = worker({ immediate: true });
     await install(scope);
@@ -676,6 +726,16 @@ describe("pages (network-first)", () => {
     const { response } = await navigate(scope, "/");
 
     assert.equal(response.type, "error");
+  });
+
+  test("the precached pages are fetched without following redirects; static files and the offline page follow them", async () => {
+    const scope = await installed(
+      { precache: ["/assets/js/app.js"], pages: ["/"], offlinePage: "/offline.html" },
+      (req) => (req.url.endsWith(".js") ? new Response("app") : html("page")),
+    );
+
+    const redirects = Object.fromEntries(scope.fetched.map((req) => [new URL(req.url).pathname, req.redirect]));
+    assert.deepEqual(redirects, { "/assets/js/app.js": "follow", "/offline.html": "follow", "/": "manual" });
   });
 
   test("a network slower than networkTimeout gets the kept copy, and its late answer refreshes it", async (t) => {

@@ -7,6 +7,22 @@
     <%!-- Read by app.js: register the service worker, or remove one registered earlier. --%>
     <meta name="service-worker" content={if service_worker?(), do: "enabled", else: "disabled"} />
     <.live_title default="live_slice demo" suffix=" · live_slice demo" phx-no-format>{assigns[:page_title]}</.live_title>
+    <%!-- The regular weights of the two self-hosted families (app.css); the
+         other weights and subsets load when a page needs them. --%>
+    <link
+      rel="preload"
+      href={~p"/fonts/source-sans-3-latin.woff2"}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={~p"/fonts/source-code-pro-latin.woff2"}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
     <%!-- CSS imported by app.js (maplibre-gl), emitted by esbuild next to it --%>
     <link phx-track-static rel="stylesheet" href={~p"/assets/js/app.css"} />
@@ -49,22 +65,20 @@
       not joined (the root element then has data-live-slice-offline, see
       app.css); the notice shows when a new service worker version waits.
     --%>
-    <div
-      id="offline-banner"
-      role="status"
-      class="border-b border-warning/40 bg-warning/15 px-4 py-2 text-center text-sm"
-    >
-      <strong class="font-semibold">Offline.</strong>
-      This page shows the data saved in this browser. Changes wait here until the server is back.
+    <div id="offline-banner" role="status">
+      <.icon name="hero-signal-slash-mini" class="notice-icon" />
+      <p>
+        <strong class="font-semibold">Offline.</strong>
+        This page shows the data saved in this browser. Changes wait here until the server is back.
+      </p>
     </div>
     {@inner_content}
-    <div id="sw-update" class="toast toast-end" hidden>
-      <div class="alert border-base-300 bg-base-100 text-sm shadow-lg">
-        <span>A new version of the demo is ready.</span>
-        <button type="button" class="btn btn-sm btn-primary" data-action="activate-update">
-          Reload
-        </button>
-      </div>
+    <div id="sw-update" role="status" hidden>
+      <.icon name="hero-arrow-down-circle-mini" class="notice-icon" />
+      <p>A new version of the demo is ready.</p>
+      <button type="button" class="btn btn-sm btn-primary" data-action="activate-update">
+        Reload
+      </button>
     </div>
   </body>
 </html>

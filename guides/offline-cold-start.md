@@ -39,7 +39,10 @@ The `offlinePage` is fetched at install without cookies, so it holds nothing of 
 reachable without a session (a static file such as `/offline.html`, or a route outside the authenticated
 pipeline). It is kept with the static files of the version, so neither `maxPages` nor `clearUserCaches()`
 removes it. The `pages` are fetched with the user's session and kept in the pages cache, which
-`clearUserCaches()` empties: after a sign-out they are kept again as they are visited.
+`clearUserCaches()` empties: after a sign-out they are kept again as they are visited. They are fetched
+without following redirects: a page the server redirects (to the sign-in page, while nobody is signed in) is
+skipped, and the page the redirect points to is not requested, so its answer cannot replace the session
+cookie of the page that is open.
 
 The caches are `live_slice:<version>:static`, `live_slice:<version>:pages` and `live_slice:data`, plus
 `live_slice:meta`, which holds the generation (see [Signing out](#signing-out)), the install order of the
@@ -204,7 +207,8 @@ The install tries every URL of the precache list and decides by kind:
   and the install goes on; such a file is fetched from the network when a page asks for it, like a file that
   was never precached.
 - **The `offlinePage` and the `pages` never fail the install.** Pages are fetched with the user's session,
-  and a visitor who is not signed in gets redirects.
+  and a visitor who is not signed in gets redirects. A redirected page is not followed: it is skipped and
+  listed in the report, without a warning (see below).
 
 `essential` in the worker's options changes the rule: a list of patterns (strings or regular expressions, as
 for `static`) of the precache URLs that fail the install. `essential: ["/"]` makes every file essential (the
@@ -214,9 +218,13 @@ Either way, the install ends with a report: `console.error` (failed) or `console
 worker, a message `{type: "live_slice:install", version, ok, failures}` posted to every page of the origin,
 controlled or not, and a record in `live_slice:meta`. Each failure is `{url, kind, essential, status, error?}`:
 `kind` is `"static"`, `"offlinePage"` or `"page"`, `status` the HTTP status (null when the request itself
-failed), and `error` what else was wrong (`"redirected"`, a network error's message). `registerServiceWorker`
-logs a failed install with `console.error` in the page, naming each URL and its status, and calls
-`onInstallFailed({version, failures})`; skipped files are logged with `console.warn`.
+failed, and for a redirected page, since a redirect that is not followed hides its status), and `error` what
+else was wrong (`"redirected"`, a network error's message). `registerServiceWorker` logs a failed install with
+`console.error` in the page, naming each URL and its status, and calls `onInstallFailed({version, failures})`;
+skipped files are logged with `console.warn`. Pages skipped because they were redirected are left out of the
+warning, in the worker and in the page: a first visit on a device usually lands on the sign-in page, where
+every listed page redirects, so only the report lists them. When other files were skipped too, the warning
+names only those.
 
 A page can ask whether this device opens it offline now:
 

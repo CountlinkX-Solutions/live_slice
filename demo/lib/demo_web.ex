@@ -21,10 +21,12 @@ defmodule DemoWeb do
 
   @doc """
   What the service worker precaches (LiveSlice.ServiceWorker in endpoint.ex):
-  the filters of `Plug.Static`, narrowed to the files a page needs, so the
-  endpoint serves every URL the worker fetches when it installs.
+  the filters of `Plug.Static`, narrowed to the files a page needs (the
+  self-hosted fonts among them), so the endpoint serves every URL the worker
+  fetches when it installs.
   """
-  def precached_static, do: [only: ~w(assets images favicon.ico), only_matching: ~w(favicon)]
+  def precached_static,
+    do: [only: ~w(assets fonts images favicon.ico), only_matching: ~w(favicon)]
 
   def router do
     quote do

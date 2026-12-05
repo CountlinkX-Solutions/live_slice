@@ -245,6 +245,28 @@ describe("registerServiceWorker", () => {
     assert.equal(warnings.length, 1);
     assert.match(warnings[0], /\/favicon-0a\.ico \(HTTP 404\)/);
   });
+
+  test("a page skipped because the server redirected it is not warned about; any other skipped file still is", async (t) => {
+    const warnings = [];
+    t.mock.method(console, "warn", (...args) => warnings.push(args.join(" ")));
+    const container = createServiceWorkerContainer();
+    await register(container);
+    const redirected = { url: "/", kind: "page", essential: false, status: null, error: "redirected" };
+    // As a worker that followed the redirect reports it.
+    const followed = { url: "/tasks", kind: "page", essential: false, status: 200, error: "redirected" };
+    const refused = { url: "/admin", kind: "page", essential: false, status: 403 };
+    const unreachable = { url: "/notes", kind: "page", essential: false, status: null, error: "Failed to fetch" };
+    const redirectedFile = { url: "/robots.txt", kind: "static", essential: false, status: 200, error: "redirected" };
+
+    container.deliver({ type: "live_slice:install", version: "v2", ok: true, failures: [redirected, followed] });
+    assert.deepEqual(warnings, []);
+
+    container.deliver({ type: "live_slice:install", version: "v3", ok: true, failures: [redirected, refused] });
+    container.deliver({ type: "live_slice:install", version: "v4", ok: true, failures: [unreachable, redirectedFile] });
+    assert.equal(warnings.length, 2);
+    assert.match(warnings[0], /v3 installed without \/admin \(HTTP 403\)$/);
+    assert.match(warnings[1], /v4 installed without \/notes \(Failed to fetch\), \/robots\.txt \(HTTP 200, redirected\)$/);
+  });
 });
 
 describe("unregisterServiceWorker", () => {

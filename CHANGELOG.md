@@ -3,9 +3,29 @@
 All notable changes to live_slice are recorded in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html): before 1.0, a minor version may break the API.
-Releases are git tags (`v0.2.0`); the library is not published on Hex or npm.
+Releases are git tags (`v0.2.1`); the library is not published on Hex or npm.
 
 ## [Unreleased]
+
+## [0.2.1] - 2026-12-04
+
+### Changed
+
+- The service worker fetches the `pages` it precaches at install without following redirects. While nobody
+  is signed in, a page that redirects to the sign-in page is skipped without requesting the sign-in page:
+  one request less at install, and that page's answer no longer replaces the session cookie of the page that
+  is open (a LiveView could reload the page once after it). A redirect that itself writes the session, such
+  as one that stores the page to return to after signing in, still sets its cookie. The install report still
+  lists the page, as `{url, kind: "page", essential: false, status: null, error: "redirected"}`: `status` is
+  null, since a redirect that is not followed hides its status (it used to be the status of the page the
+  redirect led to, usually 200). Static files and the `offlinePage` still follow redirects.
+
+### Fixed
+
+- A page skipped at install only because the server redirected it no longer causes the warning "the service
+  worker ... installed without ... (redirected)", in the worker or in the page: on a first visit to an app that
+  requires signing in, the worker installs on the sign-in page, where every listed page redirects. Any other
+  skipped file still causes it, and the warning names only those.
 
 ## [0.2.0] - 2026-12-03
 
@@ -274,6 +294,7 @@ changes listed under 0.2.0.
 - `live_slice/sw` and `live_slice/offline` with `LiveSlice.ServiceWorker`: a service worker and an offline
   mount for an offline cold start.
 
-[Unreleased]: https://github.com/roger120981/live_slice/compare/v0.2.0...main
+[Unreleased]: https://github.com/roger120981/live_slice/compare/v0.2.1...main
+[0.2.1]: https://github.com/roger120981/live_slice/tree/v0.2.1
 [0.2.0]: https://github.com/roger120981/live_slice/tree/v0.2.0
 [0.1.0]: https://github.com/roger120981/live_slice/tree/75e5f14

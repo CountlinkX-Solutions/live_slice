@@ -78,6 +78,7 @@ import {
   SKIP_WAITING,
   cacheNames,
   describeInstallFailures,
+  failuresToWarnAbout,
   isLiveSliceCache,
   isUserCache,
   newGeneration,
@@ -332,7 +333,8 @@ function standIn(el, definition, liveSocket) {
  *   the takeover; `activate()` is then harmless. `onInstallFailed({version, failures})` is called
  *   when an install of the worker failed while this page was open, after it was reported with
  *   `console.error`; `failures` lists `{url, kind, essential, status, error?}` (see "Install
- *   reports" in live_slice/sw). An install that skipped files is reported with `console.warn`.
+ *   reports" in live_slice/sw). An install that skipped files is reported with `console.warn`,
+ *   except pages skipped because the server redirected them.
  *   `navigator`, `caches` and `window` default to the globals (for tests).
  * @returns {Promise<ServiceWorkerRegistration | null>} null when disabled or unsupported
  */
@@ -410,14 +412,16 @@ export function registerServiceWorker({
 
 // An install report posted by the worker (see "Install reports" in
 // live_slice/sw): a failed install is logged and handed to `onInstallFailed`,
-// one that skipped files is logged as a warning. Other messages are ignored.
+// one that skipped files is logged as a warning, leaving out the pages skipped
+// because they were redirected. Other messages are ignored.
 function reportInstall(data, onInstallFailed) {
   if (typeof data !== "object" || data === null || data.type !== INSTALL_MESSAGE) return;
   const failures = Array.isArray(data.failures) ? data.failures : [];
 
   if (data.ok === true) {
-    if (failures.length > 0) {
-      console.warn(`live_slice: the service worker ${data.version} installed without ${describeInstallFailures(failures)}`);
+    const warned = failuresToWarnAbout(failures);
+    if (warned.length > 0) {
+      console.warn(`live_slice: the service worker ${data.version} installed without ${describeInstallFailures(warned)}`);
     }
     return;
   }

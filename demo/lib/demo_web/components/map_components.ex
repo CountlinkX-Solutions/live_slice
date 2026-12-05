@@ -1,36 +1,48 @@
 defmodule DemoWeb.MapComponents do
   @moduledoc """
-  The side panel shared by the two map pages, `DemoWeb.MapLive` and
-  `DemoWeb.MapClientLive`: the selected feature, the layer toggles, the tile
-  loader's status with the dataset version, and the traffic counters. Each
-  part is a hook element under `phx-update="ignore"` that reads the `map`
-  store; the server renders it once.
+  The parts shared by the two map pages, `DemoWeb.MapLive` and
+  `DemoWeb.MapClientLive`: the dataset version with its Publish button, in
+  the header row of the live example, and the side panel with the selected
+  feature, the layer toggles, the tile loader's status and the traffic
+  counters. Each part of the panel is a hook element under
+  `phx-update="ignore"` that reads the `map` store; the server renders it once.
   """
   use DemoWeb, :html
 
   # The colour of each category's points, as map_hook.js draws them.
   @colors %{"sensor" => "#2563eb", "camera" => "#dc2626", "beacon" => "#16a34a"}
 
-  attr :categories, :list, required: true
   attr :version, :integer, required: true
+
+  def version_control(assigns) do
+    ~H"""
+    <div class="example-controls">
+      <span class="text-muted">
+        Dataset version <span id="dataset-version" class="counter-value">{@version}</span>
+      </span>
+      <button type="button" class="btn btn-sm btn-line" phx-click="publish_version">
+        Publish a new version
+      </button>
+    </div>
+    """
+  end
+
+  attr :categories, :list, required: true
 
   def side_panel(assigns) do
     assigns = assign(assigns, :colors, @colors)
 
     ~H"""
-    <aside class="panel" aria-label="Map state">
-      <section class="panel-section">
-        <h2 class="panel-title">Selected feature</h2>
-        <div id="detail-panel" phx-hook="DetailPanel" phx-update="ignore" class="mt-2 text-sm"></div>
+    <aside class="example-state" aria-label="Map state">
+      <section class="state-section">
+        <h3 class="state-heading">Selected feature</h3>
+        <div id="detail-panel" phx-hook="DetailPanel" phx-update="ignore"></div>
       </section>
 
-      <section class="panel-section">
-        <h2 class="panel-title">Layers</h2>
-        <div id="layer-toggles" phx-hook="LayerToggles" phx-update="ignore" class="mt-2 space-y-1.5">
-          <label
-            :for={category <- @categories}
-            class="flex cursor-pointer items-center gap-2.5 text-sm"
-          >
+      <section class="state-section">
+        <h3 class="state-heading">Layers</h3>
+        <div id="layer-toggles" phx-hook="LayerToggles" phx-update="ignore" class="layer-list">
+          <label :for={category <- @categories} class="layer-toggle">
             <input type="checkbox" class="checkbox checkbox-sm" name={category} checked />
             <span class="swatch" style={"background-color: #{Map.get(@colors, category, "#6b7280")}"}></span>
             {category}
@@ -38,9 +50,9 @@ defmodule DemoWeb.MapComponents do
         </div>
       </section>
 
-      <section class="panel-section">
-        <h2 class="panel-title">Tiles</h2>
-        <dl id="loader-status" phx-hook="LoaderStatus" phx-update="ignore" class="readout mt-2">
+      <section class="state-section">
+        <h3 class="state-heading">Tiles</h3>
+        <dl id="loader-status" phx-hook="LoaderStatus" phx-update="ignore" class="readout">
           <dt>Loaded for this view</dt>
           <dd data-status="loaded">-</dd>
           <dt>Read from IndexedDB</dt>
@@ -50,22 +62,11 @@ defmodule DemoWeb.MapComponents do
           <dt>Failed</dt>
           <dd data-status="failed">0</dd>
         </dl>
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-          <span class="text-base-content/70">
-            Dataset version
-            <span id="dataset-version" class="ml-1 font-medium tabular-nums text-base-content">
-              {@version}
-            </span>
-          </span>
-          <button type="button" class="btn btn-sm btn-line" phx-click="publish_version">
-            Publish a new version
-          </button>
-        </div>
       </section>
 
-      <section class="panel-section">
-        <h2 class="panel-title">Traffic</h2>
-        <dl id="traffic" phx-hook="TrafficCounter" phx-update="ignore" class="readout mt-2">
+      <section class="state-section">
+        <h3 class="state-heading">Traffic</h3>
+        <dl id="traffic" phx-hook="TrafficCounter" phx-update="ignore" class="readout">
           <dt>Store updates in the browser</dt>
           <dd data-count="storeUpdates">0</dd>
           <dt>Mirror events sent to the server</dt>

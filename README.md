@@ -26,7 +26,7 @@ Optional entries live outside the core: `live_slice/data` loads large datasets i
 network at all (see [Offline cold start](guides/offline-cold-start.md)), and `live_slice/crdt` binds collaborative keys,
 with `LiveSlice.CRDT` on the optional Elixir dependency `y_ex` (see [Collaborative keys](guides/collaborative-keys.md)).
 
-Status: prototype. It is not published on Hex or npm: releases are git tags (`v0.2.0`), and the API may
+Status: prototype. It is not published on Hex or npm: releases are git tags (`v0.2.1`), and the API may
 change between them. [CHANGELOG.md](CHANGELOG.md) lists what each release changes. Coming from 0.1.0, read
 [Upgrading from 0.1.0 to 0.2.0](guides/upgrading.md) first.
 
@@ -124,7 +124,7 @@ Add the dependency from git, pinned to a release tag, or by path:
 # mix.exs
 defp deps do
   [
-    {:live_slice, github: "roger120981/live_slice", tag: "v0.2.0"}
+    {:live_slice, github: "roger120981/live_slice", tag: "v0.2.1"}
     # or a local checkout: {:live_slice, path: "../live_slice"}
   ]
 end

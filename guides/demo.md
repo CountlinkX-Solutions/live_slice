@@ -1,8 +1,9 @@
 # Demo
 
-`demo/` is a Phoenix 1.8 application (no database) with six LiveViews, linked from the page header, and an
-overview at `/overview` that lists them with what to try on each. Every page opens with a short note on what
-to try and what to watch, and the parts of live_slice it uses. The `map`, `tasks` and `notes` stores are
+`demo/` is a Phoenix 1.8 application (no database) with six LiveViews, linked from the navigation (a sidebar,
+or a Menu button on a narrow screen), and an overview at `/overview` that lists them by group. Every page says
+what it shows, lists the steps to try, frames the live example beside the library state it reads, and ends
+with the calls of live_slice it uses. The `map`, `tasks` and `notes` stores are
 created in `app.js`, so they survive a live navigation between the pages; the `/maplibrex` and `/logs` pages
 create and remove their own.
 

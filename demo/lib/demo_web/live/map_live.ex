@@ -111,90 +111,87 @@ defmodule DemoWeb.MapLive do
   @impl Phoenix.LiveView
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} active={:map}>
+    <Layouts.app flash={@flash} active={:map} wide>
       <LiveSlice.bridge id="map-store" module={__MODULE__} />
 
-      <Layouts.page_header page={:map}>
-        <p>
-          Pan and zoom the map, click a point or a row, and turn layers off, while watching the
-          Traffic counters: a selection never leaves the browser, and a pan sends one mirror event
+      <Layouts.intro page={:map}>
+        <:step>
+          Pan and zoom the map while watching the Traffic counters: a pan sends one mirror event
           once the map stops, which the server answers with the rows in view.
-        </p>
-        <p>
-          <strong class="font-medium text-base-content">Publish a new version</strong>
-          makes every open map page fetch its tiles again.
-          <.link
-            navigate={~p"/map-client"}
-            class="link link-primary"
-          >Map (client table)</.link>
-          computes the same table in the browser instead.
-        </p>
-      </Layouts.page_header>
+        </:step>
+        <:step>Click a point or a row: a selection never leaves the browser.</:step>
+        <:step>Turn layers off: the table lists only the features of the visible layers.</:step>
+        <:step>
+          Press <strong>Publish a new version</strong>: every open map page fetches its tiles again.
+        </:step>
+      </Layouts.intro>
 
-      <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div
-          id="map"
-          phx-hook="FeatureMap"
-          phx-update="ignore"
-          class="h-[60vh] min-h-80 w-full overflow-hidden rounded-box border border-base-300 bg-base-100"
-        >
+      <Layouts.example tall>
+        <DemoWeb.MapComponents.version_control version={@version} />
+
+        <div id="map" phx-hook="FeatureMap" phx-update="ignore" class="example-main example-map">
         </div>
 
-        <DemoWeb.MapComponents.side_panel categories={@categories} version={@version} />
-      </div>
+        <DemoWeb.MapComponents.side_panel categories={@categories} />
 
-      <section class="mt-6 space-y-3" aria-label="Features in view">
-        <p id="row-summary" class="text-sm text-base-content/80">
-          <%= cond do %>
-            <% is_nil(@total) -> %>
-              Waiting for the map viewport.
-            <% @visible == [] -> %>
-              No layer is visible.
-            <% @total == 0 -> %>
-              No features of the visible layers in view.
-            <% true -> %>
-              Showing {length(@rows)} of {@total} features in view. Click a row or a point to select it.
-          <% end %>
-        </p>
+        <section class="example-below" aria-label="Features in view">
+          <p id="row-summary" class="example-caption">
+            <%= cond do %>
+              <% is_nil(@total) -> %>
+                Waiting for the map viewport.
+              <% @visible == [] -> %>
+                No layer is visible.
+              <% @total == 0 -> %>
+                No features of the visible layers in view.
+              <% true -> %>
+                Showing {length(@rows)} of {@total} features in view. Click a row or a point to select it.
+            <% end %>
+          </p>
 
-        <div class="panel overflow-x-auto">
-          <table id="feature-table" phx-hook="FeatureTable" class="table table-sm data-table">
-            <thead>
-              <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Category</th>
-                <th>Value</th>
-              </tr>
-            </thead>
-            <tbody id="feature-rows">
-              <tr
-                :for={feature <- @rows}
-                id={"feature-#{feature.id}"}
-                data-feature-id={feature.id}
-                data-store-match="map.selectedId"
-                data-store-value={feature.id}
-                data-store-class="bg-primary/15 font-semibold"
-                class="hover:bg-base-200"
-              >
-                <td>{feature.id}</td>
-                <td>{feature.name}</td>
-                <td>{feature.category}</td>
-                <td>{feature.value}</td>
-              </tr>
-              <tr :if={@total == 0} id="feature-rows-empty">
-                <td colspan="4" class="py-6 text-center text-base-content/65">
-                  <%= if @visible == [] do %>
-                    Turn a layer on to list its features.
-                  <% else %>
-                    Pan or zoom the map to bring features into view.
-                  <% end %>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+          <div class="table-scroll">
+            <table id="feature-table" phx-hook="FeatureTable" class="table table-sm data-table">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="feature-rows">
+                <tr
+                  :for={feature <- @rows}
+                  id={"feature-#{feature.id}"}
+                  data-feature-id={feature.id}
+                  data-store-match="map.selectedId"
+                  data-store-value={feature.id}
+                  data-store-class="bg-primary/15 font-semibold"
+                  class="hover:bg-base-200"
+                >
+                  <td>{feature.id}</td>
+                  <td>{feature.name}</td>
+                  <td>{feature.category}</td>
+                  <td>{feature.value}</td>
+                </tr>
+                <tr :if={@total == 0} id="feature-rows-empty">
+                  <td colspan="4" class="py-6 text-center text-base-content/65">
+                    <%= if @visible == [] do %>
+                      Turn a layer on to list its features.
+                    <% else %>
+                      Pan or zoom the map to bring features into view.
+                    <% end %>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </Layouts.example>
+
+      <Layouts.calls page={:map}>
+        <.link navigate={~p"/map-client"}>Map (client table)</.link>
+        computes the same table in the browser instead.
+      </Layouts.calls>
     </Layouts.app>
     """
   end

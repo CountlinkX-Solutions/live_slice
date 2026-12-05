@@ -9,62 +9,60 @@ defmodule DemoWeb.OverviewLive do
 
   @impl Phoenix.LiveView
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, page_title: "Overview", pages: DemoWeb.Pages.all())}
+    {:ok, assign(socket, page_title: "Overview", groups: DemoWeb.Pages.groups())}
   end
 
   @impl Phoenix.LiveView
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} active={:overview}>
-      <Layouts.page_header title="live_slice demo">
-        <p>
+      <Layouts.intro title="live_slice demo">
+        <:lede>
           live_slice is a small client-side store for Phoenix LiveView hooks: hooks on a page
           share state in the browser, and the LiveView hears only what it needs. Each page below
           shows one use of it, and says at the top what to try and what to watch.
-        </p>
-      </Layouts.page_header>
+        </:lede>
+      </Layouts.intro>
 
-      <ul id="demo-pages" class="panel">
-        <li
-          :for={page <- @pages}
-          class="panel-section grid gap-x-8 gap-y-2 sm:grid-cols-[13rem_minmax(0,1fr)]"
+      <div id="demo-pages">
+        <section
+          :for={group <- @groups}
+          class="doc-section"
+          aria-labelledby={"pages-#{String.downcase(group.label)}"}
         >
-          <div class="flex items-baseline justify-between gap-3 sm:block">
-            <.link
-              navigate={page.path}
-              class="font-semibold text-primary underline-offset-4 hover:underline"
-            >
-              {page.title}
-            </.link>
-            <code class="block text-xs text-base-content/65 sm:mt-0.5">{page.path}</code>
-          </div>
-          <div class="space-y-2">
-            <p class="max-w-prose text-sm leading-relaxed text-base-content/80">{page.summary}</p>
-            <p class="flex flex-wrap gap-1.5">
-              <code :for={name <- page.uses} class="api">{name}</code>
-            </p>
-          </div>
-        </li>
-      </ul>
+          <h2 id={"pages-#{String.downcase(group.label)}"} class="doc-heading">{group.label}</h2>
+          <ul class="index-list">
+            <li :for={page <- group.pages} class="index-entry">
+              <div class="index-name">
+                <.link navigate={page.path} class="index-title">{page.title}</.link>
+                <code class="index-path">{page.path}</code>
+              </div>
+              <div class="index-body">
+                <p>{page.summary}</p>
+                <p class="index-calls" phx-no-format>Uses <%= for {{call, _what}, index} <- Enum.with_index(page.uses) do %><%= if index > 0 do %>, <% end %><code>{call}</code><% end %></p>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
 
-      <section class="mt-8 grid gap-6 md:grid-cols-2">
-        <div class="max-w-prose space-y-2 text-sm leading-relaxed text-base-content/80">
-          <h2 class="text-base font-semibold text-base-content">Open a page twice</h2>
-          <p>
-            Tasks and Notes are shared by every open page. Open one in two windows side by side,
-            or in a private window so that the two do not share the browser's storage, and watch
-            the changes of one reach the other.
-          </p>
-        </div>
-        <div class="max-w-prose space-y-2 text-sm leading-relaxed text-base-content/80">
-          <h2 class="text-base font-semibold text-base-content">Open it with no server</h2>
-          <p>
-            Start the server with <code>DEMO_SERVICE_WORKER=1 mix phx.server</code>
-            to register the service worker. After one visit, the map pages, Tasks, Notes and Logs
-            open with the server stopped, and a banner at the top says that the page shows what
-            this browser saved.
-          </p>
-        </div>
+      <section class="doc-section" aria-labelledby="twice-heading">
+        <h2 id="twice-heading" class="doc-heading">Open a page twice</h2>
+        <p class="prose-text">
+          Tasks and Notes are shared by every open page. Open one in two windows side by side,
+          or in a private window so that the two do not share the browser's storage, and watch
+          the changes of one reach the other.
+        </p>
+      </section>
+
+      <section class="doc-section" aria-labelledby="offline-heading">
+        <h2 id="offline-heading" class="doc-heading">Open it with no server</h2>
+        <p class="prose-text">
+          Start the server with <code>DEMO_SERVICE_WORKER=1 mix phx.server</code>
+          to register the service worker. After one visit, the map pages, Tasks, Notes and Logs
+          open with the server stopped, and a banner at the top says that the page shows what
+          this browser saved.
+        </p>
       </section>
     </Layouts.app>
     """

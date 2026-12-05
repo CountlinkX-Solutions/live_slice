@@ -1,8 +1,9 @@
 defmodule DemoWeb.Layouts do
   @moduledoc """
   The layouts of the demo: the root layout (`layouts/root.html.heex`), the
-  page layout with the header and its navigation, the heading of a page,
-  the flash messages and the theme switch.
+  page layout with the navigation, the parts every demo page is made of (its
+  introduction, the frame of the live example and the calls it uses), the
+  flash messages and the theme switch.
   """
   use DemoWeb, :html
 
@@ -20,10 +21,22 @@ defmodule DemoWeb.Layouts do
 
   alias DemoWeb.Pages
 
+  @guides_url "https://github.com/roger120981/live_slice/tree/main/guides"
+  @repository_url "https://github.com/roger120981/live_slice"
+
+  @doc "The version of live_slice the demo runs, from its application spec."
+  def library_version, do: to_string(Application.spec(:live_slice, :vsn))
+
   @doc """
-  Renders the layout of every page: a header with the demo's name, links
-  to every page (the current one marked with `aria-current="page"`) and the
-  theme switch, then the page.
+  Renders the layout of every page: the navigation and the page.
+
+  The navigation (`DemoWeb.Pages.nav/0`) lists every page in labelled groups,
+  the current one marked with `aria-current="page"`, under the name and the
+  version of live_slice, with links to the guides and the repository and the
+  theme switch at its foot. From the `lg` breakpoint it is a sidebar; below
+  it the header is a bar whose Menu button opens the same navigation as a
+  popover, which the browser closes on Escape and on a click outside, and
+  app.js when one of its links is followed (`closeMenuOnNavigate`).
 
   Live navigation between the pages keeps the client stores created in
   app.js, so the links use `navigate`.
@@ -40,7 +53,11 @@ defmodule DemoWeb.Layouts do
   attr :active, :atom,
     default: nil,
     values: [nil | Pages.keys()],
-    doc: "the page marked as the current one in the header"
+    doc: "the page marked as the current one in the navigation"
+
+  attr :wide, :boolean,
+    default: false,
+    doc: "lets the page use the whole width beside the navigation (the map and the logs)"
 
   attr :current_scope, :map,
     default: nil,
@@ -49,74 +66,163 @@ defmodule DemoWeb.Layouts do
   slot :inner_block, required: true
 
   def app(assigns) do
-    pages = [
-      {"/overview", "Overview", :overview} | Enum.map(Pages.all(), &{&1.path, &1.title, &1.key})
-    ]
-
-    assigns = assign(assigns, :pages, pages)
+    assigns =
+      assign(assigns,
+        nav: Pages.nav(),
+        version: library_version(),
+        guides_url: @guides_url,
+        repository_url: @repository_url
+      )
 
     ~H"""
-    <header class="border-b border-base-300 bg-base-100">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-1 px-4 pt-3 sm:flex-nowrap sm:px-6 sm:py-3 lg:px-8">
-        <.link navigate={~p"/overview"} class="flex items-baseline gap-1.5 whitespace-nowrap">
-          <span class="text-[0.9375rem] font-semibold tracking-tight">live_slice</span>
-          <span class="text-sm text-base-content/65">demo</span>
-        </.link>
-        <%!-- Live navigation: the client stores outlive the page change. --%>
-        <nav
-          id="page-nav"
-          aria-label="Demo pages"
-          class="order-last -mx-4 w-[calc(100%+2rem)] overflow-x-auto px-3 py-2 sm:order-none sm:mx-0 sm:w-auto sm:flex-1 sm:p-0"
-        >
-          <ul class="flex gap-0.5">
-            <li :for={{path, label, key} <- @pages}>
-              <.link
-                navigate={path}
-                class="nav-link"
-                aria-current={@active == key && "page"}
-                phx-no-format
-              >{label}</.link>
-            </li>
-          </ul>
-        </nav>
-        <div class="ml-auto flex-none">
-          <.theme_toggle />
+    <div class="site">
+      <header class="site-header">
+        <div class="site-brand">
+          <.link navigate={~p"/overview"} class="site-name">live_slice</.link>
+          <span id="site-version" class="site-version">v{@version}</span>
         </div>
-      </div>
-    </header>
 
-    <main class="mx-auto max-w-7xl px-4 pt-6 pb-16 sm:px-6 sm:pt-8 lg:px-8">
-      {render_slot(@inner_block)}
-    </main>
+        <button type="button" class="menu-button" popovertarget="site-menu">
+          <.icon name="hero-bars-3-micro" class="size-4" /> Menu
+        </button>
 
-    <.flash_group flash={@flash} />
+        <div id="site-menu" class="site-menu" popover>
+          <%!-- Live navigation: the client stores outlive the page change. --%>
+          <nav id="page-nav" aria-label="Demo pages" class="site-nav">
+            <div :for={group <- @nav} class="nav-group">
+              <h2 id={"nav-#{String.downcase(group.label)}"} class="nav-group-label">
+                {group.label}
+              </h2>
+              <ul aria-labelledby={"nav-#{String.downcase(group.label)}"}>
+                <li :for={page <- group.pages}>
+                  <.link
+                    navigate={page.path}
+                    class="nav-link"
+                    aria-current={@active == page.key && "page"}
+                    phx-no-format
+                  >{page.title}</.link>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+          <div class="site-foot">
+            <ul class="site-links">
+              <li>
+                <a href={@guides_url} class="site-link">
+                  Guides <.icon name="hero-arrow-up-right-micro" class="size-3.5" />
+                </a>
+              </li>
+              <li>
+                <a href={@repository_url} class="site-link">
+                  Repository <.icon name="hero-arrow-up-right-micro" class="size-3.5" />
+                </a>
+              </li>
+            </ul>
+            <.theme_toggle />
+          </div>
+        </div>
+
+        <%!-- In the sidebar's free space above its foot from lg; below it, over
+             the brand of the bar, clear of the Menu button. --%>
+        <.flash_group flash={@flash} />
+      </header>
+
+      <main class={["doc", @wide && "doc-wide"]}>
+        {render_slot(@inner_block)}
+      </main>
+    </div>
     """
   end
 
   @doc """
-  The heading of a page: its title, what to try and what to watch (the
-  inner block, one or two short paragraphs), and the parts of live_slice
-  the page uses, from `DemoWeb.Pages` when `page` names one.
+  The introduction of a page: its title and, unless the `lede` slot gives
+  one, its summary as the lede (both from `DemoWeb.Pages` when `page` names
+  one), then "Try it": the steps to follow, in order, and an optional note
+  after them.
   """
   attr :page, :atom, default: nil, doc: "the key of the page in DemoWeb.Pages"
   attr :title, :string, default: nil, doc: "the title, when the page has no key"
-  slot :inner_block, required: true
 
-  def page_header(assigns) do
-    page = if assigns.page, do: Pages.get!(assigns.page), else: %{title: nil, uses: []}
-    assigns = assign(assigns, title: assigns.title || page.title, uses: page.uses)
+  slot :lede, doc: "one or two sentences on what the page shows" do
+    attr :id, :string
+  end
+
+  slot :step, doc: "one step to try, in order"
+  slot :note, doc: "a short paragraph after the steps"
+
+  def intro(assigns) do
+    page = assigns.page && Pages.get!(assigns.page)
+
+    assigns =
+      assign(assigns,
+        title: assigns.title || page.title,
+        summary: page && page.summary
+      )
 
     ~H"""
-    <div class="mb-6 max-w-3xl">
-      <h1 class="text-xl font-semibold tracking-tight text-balance">{@title}</h1>
-      <div class="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-base-content/80 text-pretty">
-        {render_slot(@inner_block)}
-      </div>
-      <p :if={@uses != []} class="mt-3 flex flex-wrap items-center gap-1.5 text-sm">
-        <span class="mr-1 text-base-content/65">Uses</span>
-        <code :for={name <- @uses} class="api">{name}</code>
-      </p>
+    <div class="doc-intro">
+      <h1 class="doc-title">{@title}</h1>
+      <p :for={lede <- @lede} id={lede[:id]} class="lede">{render_slot(lede)}</p>
+      <p :if={@lede == []} class="lede">{@summary}</p>
+      <section :if={@step != []} id="try-it" class="doc-section" aria-labelledby="try-it-heading">
+        <h2 id="try-it-heading" class="doc-heading">Try it</h2>
+        <ol class="try-steps">
+          <li :for={step <- @step}>{render_slot(step)}</li>
+        </ol>
+        <p :for={note <- @note} class="doc-note">{render_slot(note)}</p>
+      </section>
     </div>
+    """
+  end
+
+  @doc """
+  The frame of the live example, with a quiet header row labelled "Live
+  example". Its parts are grid items placed by class (see app.css):
+  `example-controls` in the header row, `example-notice` above the example,
+  `example-main` for the example itself, `example-state` for the library's
+  state (beside the example on a wide screen, under it on a narrow one) and
+  `example-below` under the example. A hook element that holds parts of two
+  areas (the controls and the state of Tasks and Notes) takes the class
+  `contents`, so that its children are placed as parts of the frame.
+  """
+  attr :tall, :boolean,
+    default: false,
+    doc: "makes the example as tall as the viewport allows (the map and the logs)"
+
+  attr :rest, :global
+  slot :inner_block, required: true
+
+  def example(assigns) do
+    ~H"""
+    <section class={["example", @tall && "example-tall"]} aria-labelledby="example-label" {@rest}>
+      <p id="example-label" class="example-label">Live example</p>
+      {render_slot(@inner_block)}
+    </section>
+    """
+  end
+
+  @doc """
+  "In this example": the calls of live_slice the page uses, from
+  `DemoWeb.Pages`, each with what it does there, and an optional note.
+  """
+  attr :page, :atom, required: true, doc: "the key of the page in DemoWeb.Pages"
+  slot :inner_block, doc: "a note after the list"
+
+  def calls(assigns) do
+    assigns = assign(assigns, :uses, Pages.get!(assigns.page).uses)
+
+    ~H"""
+    <section id="calls" class="doc-section" aria-labelledby="calls-heading">
+      <h2 id="calls-heading" class="doc-heading">In this example</h2>
+      <dl class="calls">
+        <div :for={{call, what} <- @uses} class="calls-row">
+          <dt><code>{call}</code></dt>
+          <dd>{what}</dd>
+        </div>
+      </dl>
+      <p :if={@inner_block != []} class="doc-note">{render_slot(@inner_block)}</p>
+    </section>
     """
   end
 
@@ -132,7 +238,7 @@ defmodule DemoWeb.Layouts do
 
   def flash_group(assigns) do
     ~H"""
-    <div id={@id} aria-live="polite">
+    <div id={@id} class="flash-group" aria-live="polite">
       <.flash kind={:info} flash={@flash} />
       <.flash kind={:error} flash={@flash} />
 
@@ -147,7 +253,8 @@ defmodule DemoWeb.Layouts do
         phx-connected={hide("#client-error") |> JS.set_attribute({"hidden", ""})}
         hidden
       >
-        Reconnecting <.icon name="hero-arrow-path" class="ml-1 size-3 motion-safe:animate-spin" />
+        Reconnecting
+        <.icon name="hero-arrow-path-micro" class="ml-1 size-3.5 motion-safe:animate-spin" />
       </.flash>
 
       <.flash
@@ -161,7 +268,8 @@ defmodule DemoWeb.Layouts do
         phx-connected={hide("#server-error") |> JS.set_attribute({"hidden", ""})}
         hidden
       >
-        Reconnecting <.icon name="hero-arrow-path" class="ml-1 size-3 motion-safe:animate-spin" />
+        Reconnecting
+        <.icon name="hero-arrow-path-micro" class="ml-1 size-3.5 motion-safe:animate-spin" />
       </.flash>
     </div>
     """
@@ -174,12 +282,8 @@ defmodule DemoWeb.Layouts do
   """
   def theme_toggle(assigns) do
     ~H"""
-    <div
-      role="group"
-      aria-label="Theme"
-      class="relative flex flex-row items-center rounded-full border border-base-300 bg-base-200 p-0.5"
-    >
-      <div class="absolute inset-y-0.5 left-0.5 w-[calc((100%-0.25rem)/3)] rounded-full border border-base-300 bg-base-100 [[data-theme=light]_&]:left-[calc(0.125rem+(100%-0.25rem)/3)] [[data-theme=dark]_&]:left-[calc(0.125rem+2*(100%-0.25rem)/3)] [[data-theme-source=system]_&]:!left-0.5 transition-[left] duration-200 motion-reduce:transition-none" />
+    <div role="group" aria-label="Theme" class="theme-toggle">
+      <div class="theme-toggle-thumb" />
 
       <button
         :for={
@@ -190,7 +294,7 @@ defmodule DemoWeb.Layouts do
           ]
         }
         type="button"
-        class="relative flex cursor-pointer rounded-full p-1.5 text-base-content/65 hover:text-base-content"
+        class="theme-toggle-button"
         phx-click={JS.dispatch("phx:set-theme")}
         data-phx-theme={theme}
         aria-label={label}

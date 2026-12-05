@@ -94,64 +94,58 @@ defmodule DemoWeb.NotesLive do
     <Layouts.app flash={@flash} active={:notes}>
       <LiveSlice.bridge id="notes-store" module={__MODULE__} />
 
-      <Layouts.page_header page={:notes}>
-        <p>
+      <Layouts.intro page={:notes}>
+        <:step>
           Open this page in two windows and type in both: the text, the checklist and the count
-          merge as you go. Press
-          <strong class="font-medium text-base-content">Simulate offline</strong>
+          merge as you go.
+        </:step>
+        <:step>
+          Press <strong>Simulate offline</strong>
           in one, edit both, then reconnect it: everything merges, with nothing to resolve.
-        </p>
-        <p>
-          No change is ever refused, which is why this suits shared notes and not data with rules.
-          Deleting the note on the server makes every tab start over, and a tab that was offline
+        </:step>
+        <:step>
+          Press <strong>Delete note</strong>: every tab starts over, and a tab that was offline
           drops its copy instead of bringing the old note back.
-        </p>
-      </Layouts.page_header>
+        </:step>
+        <:note>
+          No change is ever refused, which is why this suits shared notes and not data with rules.
+        </:note>
+      </Layouts.intro>
 
-      <%!-- On a phone: the sync state, the note, then the server; from lg on the
-           note is on the left and both panels on the right. --%>
-      <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]">
-        <section
-          id="note-status"
-          phx-hook="NoteStatus"
-          phx-update="ignore"
-          class="panel panel-section space-y-3 lg:col-start-2 lg:row-start-1"
-        >
-          <h2 class="panel-title">Sync</h2>
-          <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
+      <Layouts.example>
+        <%!-- One hook for the sync state, in the header row, and the notice of a
+             deleted note, above the note: `contents` places both. --%>
+        <div id="note-status" phx-hook="NoteStatus" phx-update="ignore" class="contents">
+          <div class="example-controls">
             <span data-sync-status data-state="connecting" class="state-label">Connecting…</span>
-            <button
-              type="button"
-              data-action="toggle-offline"
-              class="btn btn-sm btn-line"
-              disabled
-            >
+            <button type="button" data-action="toggle-offline" class="btn btn-sm btn-line" disabled>
               Simulate offline
             </button>
           </div>
-          <p data-reset-notice class="notice notice-warning" hidden></p>
-        </section>
+          <div class="notice notice-warning example-notice">
+            <.icon name="hero-arrow-path-rounded-square-mini" class="notice-icon" />
+            <p data-reset-notice role="status" hidden></p>
+          </div>
+        </div>
 
-        <div class="space-y-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-          <section class="panel">
-            <label for="note-body" class="panel-section block border-b border-base-300 panel-title">
-              Text
-            </label>
+        <div class="example-main">
+          <section class="example-part">
+            <label for="note-body" class="state-heading block">Text</label>
             <%!-- Enabled and filled by the hook. --%>
             <textarea
               id="note-body"
               phx-hook="NoteText"
               phx-update="ignore"
-              rows="7"
-              class="block w-full resize-y rounded-b-box bg-transparent px-4 py-3 text-[0.9375rem] leading-relaxed outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
+              rows="6"
+              class="field-text"
               placeholder="Write here; other tabs see it as you type."
               disabled
             ></textarea>
           </section>
 
-          <section id="note-checklist" phx-hook="NoteChecklist" phx-update="ignore" class="panel">
-            <form data-item-form autocomplete="off" class="panel-section">
-              <h2 class="panel-title mb-3">Checklist</h2>
+          <section id="note-checklist" phx-hook="NoteChecklist" phx-update="ignore">
+            <form data-item-form autocomplete="off" class="example-form">
+              <h3 class="state-heading">Checklist</h3>
               <fieldset class="flex gap-2" disabled>
                 <input
                   type="text"
@@ -163,7 +157,7 @@ defmodule DemoWeb.NotesLive do
                 <button type="submit" class="btn btn-sm btn-primary">Add</button>
               </fieldset>
             </form>
-            <ul data-items class="divide-y divide-base-300 border-t border-base-300">
+            <ul data-items class="example-rows">
               <li class="px-4 py-3 text-sm text-base-content/65">Loading…</li>
             </ul>
           </section>
@@ -172,14 +166,14 @@ defmodule DemoWeb.NotesLive do
             id="note-counter"
             phx-hook="NoteCounter"
             phx-update="ignore"
-            class="panel panel-section flex flex-wrap items-center gap-x-6 gap-y-2 text-sm"
+            class="example-part flex flex-wrap items-center gap-x-6 gap-y-2"
           >
-            <h2 class="panel-title">Counter</h2>
+            <h3 class="state-heading m-0">Counter</h3>
             <span>
-              Total <strong data-counter-total class="ml-1 text-base tabular-nums">0</strong>
+              Total <strong data-counter-total class="counter-value">0</strong>
             </span>
-            <span class="text-base-content/70">
-              From this tab <span data-counter-mine class="ml-1 tabular-nums">0</span>
+            <span class="text-muted">
+              From this tab <span data-counter-mine class="counter-value">0</span>
             </span>
             <button
               type="button"
@@ -193,27 +187,34 @@ defmodule DemoWeb.NotesLive do
           </section>
         </div>
 
-        <section class="panel panel-section space-y-3 lg:col-start-2 lg:row-start-2">
-          <h2 class="panel-title">On the server</h2>
-          <div class="grid gap-2">
-            <button type="button" phx-click="read_on_server" class="btn btn-sm btn-line">
-              Read on the server
-            </button>
-            <button type="button" phx-click="add_from_server" class="btn btn-sm btn-line">
-              Add an item from the server
-            </button>
-            <button
-              type="button"
-              phx-click="delete_note"
-              data-confirm="Delete the note for every tab and browser?"
-              class="btn btn-sm btn-line text-error"
-            >
-              Delete note
-            </button>
-          </div>
-          <p :if={@server_view} id="server-view" class="notice" role="status">{@server_view}</p>
-        </section>
-      </div>
+        <aside class="example-state" aria-label="On the server">
+          <section class="state-section">
+            <h3 class="state-heading">On the server</h3>
+            <div class="grid gap-2">
+              <button type="button" phx-click="read_on_server" class="btn btn-sm btn-line">
+                Read on the server
+              </button>
+              <button type="button" phx-click="add_from_server" class="btn btn-sm btn-line">
+                Add an item from the server
+              </button>
+              <button
+                type="button"
+                phx-click="delete_note"
+                data-confirm="Delete the note for every tab and browser?"
+                class="btn btn-sm btn-line btn-danger"
+              >
+                Delete note
+              </button>
+            </div>
+            <div :if={@server_view} id="server-view" class="notice notice-info" role="status">
+              <.icon name="hero-server-mini" class="notice-icon" />
+              <p>{@server_view}</p>
+            </div>
+          </section>
+        </aside>
+      </Layouts.example>
+
+      <Layouts.calls page={:notes} />
     </Layouts.app>
     """
   end

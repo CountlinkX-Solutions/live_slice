@@ -26,7 +26,7 @@ mix phx.server     # http://localhost:4000
 ```
 
 Set `PORT` to use another port (`PORT=4010 mix phx.server`). Start with `/overview`, or with any page from
-the header. Tasks and Notes are shared by every open page: open one in two windows to watch the changes of
+the navigation. Tasks and Notes are shared by every open page: open one in two windows to watch the changes of
 one reach the other.
 
 To open the pages with the server stopped, register the service worker:

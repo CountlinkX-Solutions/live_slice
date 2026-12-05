@@ -87,63 +87,64 @@ defmodule DemoWeb.TasksLive do
     <Layouts.app flash={@flash} active={:tasks}>
       <LiveSlice.bridge id="tasks-store" module={__MODULE__} />
 
-      <Layouts.page_header page={:tasks}>
-        <p>
-          Add, rename, tick and remove tasks: each change shows at once and the server saves it in
-          the background. Press <strong class="font-medium text-base-content">Simulate offline</strong>,
-          make a few changes, reload if you like, then press
-          <strong class="font-medium text-base-content">Reconnect</strong>
-          and watch them reach the server once each, in order.
-        </p>
-        <p>
-          Titles must be unique, so adding the same title twice shows a rollback. Renaming a task
-          that another tab changed first shows a conflict with that tab's title; a tick is sent
-          again on top of the other change. A change the server never answers, after three
-          attempts, is marked "not sent", with Retry and Discard.
-        </p>
-      </Layouts.page_header>
+      <Layouts.intro page={:tasks}>
+        <:step>
+          Add, rename, tick and remove a few tasks: each change shows at once, and the server
+          saves it in the background.
+        </:step>
+        <:step>
+          Press <strong>Simulate offline</strong> and make a few changes; reload if you like.
+        </:step>
+        <:step>
+          Press <strong>Reconnect</strong> and watch the changes reach the server once each, in order.
+        </:step>
+        <:step>Add the same title twice: titles must be unique, so the second one rolls back.</:step>
+        <:step>
+          Rename a task that another tab changed first: a conflict shows with that tab's title,
+          while a tick is sent again on top of the other change.
+        </:step>
+        <:note>
+          A change the server never answers, after three attempts, is marked "not sent", with
+          Retry and Discard.
+        </:note>
+      </Layouts.intro>
 
-      <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <%!-- Before the list on a phone, beside it from lg on. --%>
-        <aside
-          id="task-status"
-          phx-hook="TaskStatus"
-          phx-update="ignore"
-          aria-label="Sync state"
-          class="panel lg:col-start-2 lg:row-start-1"
-        >
-          <section class="panel-section space-y-3">
-            <h2 class="panel-title">Connection</h2>
-            <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
-              <span data-status="connection" data-state="connecting" class="state-label">
-                Connecting…
-              </span>
-              <button
-                type="button"
-                data-action="toggle-offline"
-                class="btn btn-sm btn-line"
-                disabled
-              >
-                Simulate offline
-              </button>
-            </div>
-          </section>
-          <section class="panel-section space-y-3">
-            <h2 class="panel-title">Changes</h2>
-            <%!-- Filled by the hook, or by its offline instance before the LiveView joins. --%>
-            <p data-status="saving" class="text-sm tabular-nums"></p>
-            <p data-status="rejection" class="notice notice-error" role="status" hidden></p>
-            <p data-status="conflict" class="notice notice-warning" role="status" hidden></p>
-          </section>
-        </aside>
+      <Layouts.example>
+        <%!-- One hook for the connection, in the header row, and the changes,
+             beside the list (under it on a phone): `contents` places both. --%>
+        <div id="task-status" phx-hook="TaskStatus" phx-update="ignore" class="contents">
+          <div class="example-controls">
+            <span data-status="connection" data-state="connecting" class="state-label">
+              Connecting…
+            </span>
+            <button type="button" data-action="toggle-offline" class="btn btn-sm btn-line" disabled>
+              Simulate offline
+            </button>
+          </div>
+          <aside class="example-state" aria-label="Sync state">
+            <section class="state-section">
+              <h3 class="state-heading">Changes</h3>
+              <%!-- Filled by the hook, or by its offline instance before the LiveView joins. --%>
+              <p data-status="saving" class="tabular-nums"></p>
+              <div class="notice notice-error">
+                <.icon name="hero-x-circle-mini" class="notice-icon" />
+                <p data-status="rejection" role="status" hidden></p>
+              </div>
+              <div class="notice notice-warning">
+                <.icon name="hero-arrows-right-left-mini" class="notice-icon" />
+                <p data-status="conflict" role="status" hidden></p>
+              </div>
+            </section>
+          </aside>
+        </div>
 
-        <section class="panel lg:col-start-1 lg:row-start-1" aria-label="Task list">
+        <section class="example-main" aria-label="Task list">
           <form
             id="task-form"
             phx-hook="TaskForm"
             phx-update="ignore"
             autocomplete="off"
-            class="panel-section"
+            class="example-form"
           >
             <%!-- Enabled by the hook, which owns the submit. --%>
             <fieldset class="flex gap-2" disabled>
@@ -159,16 +160,13 @@ defmodule DemoWeb.TasksLive do
             </fieldset>
           </form>
 
-          <ul
-            id="task-list"
-            phx-hook="TaskList"
-            phx-update="ignore"
-            class="divide-y divide-base-300 border-t border-base-300"
-          >
+          <ul id="task-list" phx-hook="TaskList" phx-update="ignore" class="example-rows">
             <li class="px-4 py-3 text-sm text-base-content/65">Loading…</li>
           </ul>
         </section>
-      </div>
+      </Layouts.example>
+
+      <Layouts.calls page={:tasks} />
     </Layouts.app>
     """
   end

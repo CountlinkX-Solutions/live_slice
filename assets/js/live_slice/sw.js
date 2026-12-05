@@ -97,16 +97,21 @@
  * other one (an icon, an image, a font, a text file) is skipped: it is fetched
  * from the network when asked for, like a file never precached. The offline
  * page and `pages` never fail the install (pages are fetched with the user's
- * session, and a signed-out visitor gets redirects). Either way the install
- * ends with a report `{type: "live_slice:install", version, ok, failures}`
- * posted to every page of the origin, controlled or not, and kept in
- * `live_slice:meta` for `offlineReadiness()` (live_slice/offline); each failure
- * is `{url, kind, essential, status, error?}`, `kind` being `"static"`,
- * `"offlinePage"` or `"page"`, `status` the HTTP status or null when the
- * request itself failed, and `error` what else was wrong. A failed install is
- * logged with `console.error` and rejects with an error naming every failing
- * URL; skipped files are logged with `console.warn`. A failed install does
- * not fetch the offline page and the pages.
+ * session, and a signed-out visitor gets redirects); the `pages` are fetched
+ * without following redirects, so a redirected page is skipped without
+ * fetching the page it points to. Either way the install ends with a report
+ * `{type: "live_slice:install", version, ok, failures}` posted to every page
+ * of the origin, controlled or not, and kept in `live_slice:meta` for
+ * `offlineReadiness()` (live_slice/offline); each failure is `{url, kind,
+ * essential, status, error?}`, `kind` being `"static"`, `"offlinePage"` or
+ * `"page"`, `status` the HTTP status, or null when the request itself failed
+ * or a page was redirected (a redirect not followed hides its status), and
+ * `error` what else was wrong. A failed install is logged with
+ * `console.error` and rejects with an error naming every failing URL; skipped
+ * files are logged with `console.warn`, except pages skipped because they
+ * were redirected (the normal case for a visitor who is not signed in), which
+ * only the report lists. A failed install does not fetch the offline page and
+ * the pages.
  *
  * Generations: `clearUserCaches()` (live_slice/offline) deletes the kept
  * pages and data on sign-out, and `unregisterServiceWorker({clearCaches:
@@ -581,7 +586,7 @@ function createWorker(scope, config) {
       essential: false,
       cache: staticCache,
       key: offlineKey,
-      request: reload(config.offlinePage, scope.origin, "omit"),
+      request: reload(config.offlinePage, scope.origin, { credentials: "omit" }),
     });
 
   // Records the outcome of this install in `live_slice:meta`, for
@@ -716,7 +721,10 @@ function createWorker(scope, config) {
       if (config.offlinePage !== null) failures.push(await precacheOfflinePage(staticCache));
 
       // The pages are the user's: fetched with the session, kept in the pages
-      // cache, which a sign-out clears.
+      // cache, which a sign-out clears. A redirect is not followed: a visitor
+      // who is not signed in is sent to the sign-in page, whose answer would
+      // not be kept anyway, and fetching it could replace the session cookie
+      // of the page that is open.
       const pageFailures = await Promise.all(
         config.pages.map((url) =>
           precacheOne(url, {
@@ -724,14 +732,15 @@ function createWorker(scope, config) {
             essential: false,
             cache: { put: (key, response) => keep(pages, key, response, config.maxPages) },
             key: withoutFragment(absolute(url, scope.origin)),
-            request: reload(url, scope.origin),
+            request: reload(url, scope.origin, { redirect: "manual" }),
             accept: isPage,
           }),
         ),
       );
       const skipped = [...failures, ...pageFailures].filter(Boolean);
-      if (skipped.length > 0) {
-        console.warn(`live_slice: the service worker ${config.version} installed without ${describeInstallFailures(skipped)}`);
+      const warned = failuresToWarnAbout(skipped);
+      if (warned.length > 0) {
+        console.warn(`live_slice: the service worker ${config.version} installed without ${describeInstallFailures(warned)}`);
       }
       await report(true, skipped);
 
@@ -789,9 +798,11 @@ function extend(event, promise) {
 }
 
 // A request that skips the HTTP cache, so precaching stores what the server
-// serves now. `credentials: "omit"` sends it without the session cookie.
-function reload(url, origin, credentials = "same-origin") {
-  return new Request(absolute(url, origin), { cache: "reload", credentials });
+// serves now. `credentials: "omit"` sends it without the session cookie;
+// `redirect: "manual"` does not follow a redirect, whose answer is then an
+// opaque redirect (never kept).
+function reload(url, origin, { credentials = "same-origin", redirect = "follow" } = {}) {
+  return new Request(absolute(url, origin), { cache: "reload", credentials, redirect });
 }
 
 function text(body) {
@@ -803,10 +814,12 @@ function json(value) {
 }
 
 // Why an answer was not kept, for an install report: its status, and what
-// else was wrong with a 200 (see `isCacheable` and `isPage`).
+// else was wrong with a 200 (see `isCacheable` and `isPage`). A redirect that
+// was not followed hides its status (the answer says 0), so it has none.
 function refusal(response) {
   const { status } = response;
-  if (response.redirected || response.type === "opaqueredirect") return { status, error: "redirected" };
+  if (response.type === "opaqueredirect") return { status: null, error: "redirected" };
+  if (response.redirected) return { status, error: "redirected" };
   if (status !== 200) return { status };
   if (response.type !== "basic" && response.type !== "default") return { status, error: `a ${response.type} response` };
   if (/\bno-store\b/i.test(response.headers.get("cache-control") ?? "")) {
@@ -831,6 +844,15 @@ export function describeInstallFailures(failures) {
       return `${url} (HTTP ${status}${error ? `, ${error}` : ""})`;
     })
     .join(", ");
+}
+
+/**
+ * The failures of an install report that are worth a warning: all but the
+ * `pages` skipped because the server redirected them, which is what a visitor
+ * who is not signed in gets (see "Install reports").
+ */
+export function failuresToWarnAbout(failures) {
+  return failures.filter(({ kind, error }) => !(kind === "page" && error === "redirected"));
 }
 
 function absolute(url, origin) {

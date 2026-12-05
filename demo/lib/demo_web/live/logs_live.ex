@@ -30,22 +30,20 @@ defmodule DemoWeb.LogsLive do
   @impl Phoenix.LiveView
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} active={:logs}>
-      <Layouts.page_header page={:logs}>
-        <p>
+    <Layouts.app flash={@flash} active={:logs} wide>
+      <Layouts.intro page={:logs}>
+        <:lede>
           {format_count(@total)} synthetic entries, fetched over HTTP in pages of {@page_size} as
-          you scroll; only the rows in view are in the page. Scroll fast or drag the scrollbar far
-          down, and watch the line above the list count the pages loaded and fetched.
-        </p>
-      </Layouts.page_header>
+          you scroll; only the rows in view are in the page, and nothing goes through the
+          LiveView channel.
+        </:lede>
+        <:step>Scroll fast, or drag the scrollbar far down.</:step>
+        <:step>Watch the line above the list count the pages loaded and fetched.</:step>
+      </Layouts.intro>
 
-      <section class="space-y-3" aria-label="Log entries">
-        <p
-          id="log-status"
-          phx-update="ignore"
-          class="min-h-5 text-sm tabular-nums text-base-content/75"
-        >
-        </p>
+      <Layouts.example tall>
+        <%!-- Written by the LogList hook. --%>
+        <p id="log-status" phx-update="ignore" class="example-controls example-status"></p>
         <div
           id="log-list"
           phx-hook="LogList"
@@ -55,10 +53,12 @@ defmodule DemoWeb.LogsLive do
           data-url={~p"/api/logs"}
           tabindex="0"
           aria-label="Log entries"
-          class="panel relative h-[65vh] min-h-80 overflow-y-auto font-mono text-xs"
+          class="example-main log-list"
         >
         </div>
-      </section>
+      </Layouts.example>
+
+      <Layouts.calls page={:logs} />
     </Layouts.app>
     """
   end

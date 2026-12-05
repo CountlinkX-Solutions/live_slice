@@ -95,22 +95,32 @@ defmodule DemoWeb.PlacesLive do
   @impl Phoenix.LiveView
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} active={:maplibrex}>
+    <Layouts.app flash={@flash} active={:maplibrex} wide>
       <%!-- Before the bridge: LiveView mounts hooks in document order, and this
            hook creates the store the bridge mounts on. --%>
       <div id="places-binding" phx-hook="PlacesMap" hidden></div>
       <LiveSlice.bridge id="places-store" module={__MODULE__} />
 
-      <Layouts.page_header page={:maplibrex}>
-        <p>
-          The map and its layer are maplibrex components. Click a row or a point to select a
-          place: the browser store marks it on the map with feature state, and nothing is sent to
-          the server. Panning sends the viewport once the map stops, and the table follows.
-        </p>
-      </Layouts.page_header>
+      <Layouts.intro page={:maplibrex}>
+        <:step>
+          Click a row or a point to select a place: the browser store marks it on the map with
+          feature state, and nothing is sent to the server.
+        </:step>
+        <:step>Pan the map: it sends the viewport once the map stops, and the table follows.</:step>
+        <:step>
+          Press <strong>Re-score places</strong>: the layer's data changes on the server, and the
+          selection stays on the map.
+        </:step>
+      </Layouts.intro>
 
-      <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div class="h-[60vh] min-h-80 w-full overflow-hidden rounded-box border border-base-300 bg-base-100">
+      <Layouts.example tall>
+        <div class="example-controls">
+          <button id="rescore" type="button" phx-click="rescore" class="btn btn-sm btn-line">
+            Re-score places
+          </button>
+        </div>
+
+        <div class="example-main example-map">
           <.map
             id="places-map"
             style="https://demotiles.maplibre.org/style.json"
@@ -127,69 +137,65 @@ defmodule DemoWeb.PlacesLive do
           />
         </div>
 
-        <aside class="panel" aria-label="Places">
-          <section class="panel-section">
-            <h2 class="panel-title">Kinds</h2>
-            <ul class="mt-2 space-y-1.5 text-sm">
-              <li :for={{kind, color} <- @kinds} class="flex items-center gap-2.5">
+        <aside class="example-state" aria-label="Places">
+          <section class="state-section">
+            <h3 class="state-heading">Kinds</h3>
+            <ul class="layer-list">
+              <li :for={{kind, color} <- @kinds} class="layer-toggle">
                 <span class="swatch" style={"background-color: #{color}"}></span>
                 {kind}
               </li>
             </ul>
-            <p class="mt-2 text-sm text-base-content/65">
-              A larger point has a higher score.
-            </p>
-          </section>
-          <section class="panel-section space-y-3">
-            <h2 class="panel-title">Layer data</h2>
-            <p class="text-sm text-base-content/75">
-              Re-scoring changes the layer's data on the server; the selection stays on the map.
-            </p>
-            <button id="rescore" type="button" phx-click="rescore" class="btn btn-sm btn-line">
-              Re-score places
-            </button>
+            <p class="text-muted">A larger point has a higher score.</p>
           </section>
         </aside>
-      </div>
 
-      <section class="mt-6 space-y-3" aria-label="Places in view">
-        <p id="place-summary" class="text-sm text-base-content/80">
-          <%= if @total do %>
-            Showing {length(@rows)} of {@total} places in view. Click a row to select it.
-          <% else %>
-            Waiting for the map viewport.
-          <% end %>
-        </p>
+        <section class="example-below" aria-label="Places in view">
+          <p id="place-summary" class="example-caption">
+            <%= if @total do %>
+              Showing {length(@rows)} of {@total} places in view. Click a row to select it.
+            <% else %>
+              Waiting for the map viewport.
+            <% end %>
+          </p>
 
-        <div class="panel overflow-x-auto">
-          <table id="place-table" phx-hook="PlacesTable" class="table table-sm data-table">
-            <thead>
-              <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Kind</th>
-                <th>Score</th>
-              </tr>
-            </thead>
-            <tbody id="place-rows">
-              <tr
-                :for={place <- @rows}
-                id={"place-#{place.id}"}
-                data-place-id={place.id}
-                data-store-match="map:places-map.selectedId"
-                data-store-value={place.id}
-                data-store-class="bg-primary/15 font-semibold"
-                class="hover:bg-base-200"
-              >
-                <td>{place.id}</td>
-                <td>{place.name}</td>
-                <td>{place.kind}</td>
-                <td class="score">{Places.score(place, @round)}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+          <div class="table-scroll">
+            <table id="place-table" phx-hook="PlacesTable" class="table table-sm data-table">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>Name</th>
+                  <th>Kind</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="place-rows">
+                <tr
+                  :for={place <- @rows}
+                  id={"place-#{place.id}"}
+                  data-place-id={place.id}
+                  data-store-match="map:places-map.selectedId"
+                  data-store-value={place.id}
+                  data-store-class="bg-primary/15 font-semibold"
+                  class="hover:bg-base-200"
+                >
+                  <td>{place.id}</td>
+                  <td>{place.name}</td>
+                  <td>{place.kind}</td>
+                  <td class="score">{Places.score(place, @round)}</td>
+                </tr>
+                <tr :if={@total == 0} id="place-rows-empty">
+                  <td colspan="4" class="py-6 text-center text-base-content/65">
+                    Pan or zoom the map to bring places into view.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </Layouts.example>
+
+      <Layouts.calls page={:maplibrex} />
     </Layouts.app>
     """
   end

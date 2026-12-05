@@ -62,23 +62,19 @@ defmodule DemoWeb.CoreComponents do
       id={@id}
       phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
       role="alert"
-      class="toast toast-top toast-end z-50"
+      class={["flash", "flash-#{@kind}"]}
       {@rest}
     >
-      <div class={[
-        "alert w-80 sm:w-96 max-w-80 sm:max-w-96 text-wrap",
-        @kind == :info && "alert-info",
-        @kind == :error && "alert-error"
-      ]}>
-        <.icon :if={@kind == :info} name="hero-information-circle" class="size-5 shrink-0" />
-        <.icon :if={@kind == :error} name="hero-exclamation-circle" class="size-5 shrink-0" />
-        <div>
-          <p :if={@title} class="font-semibold">{@title}</p>
-          <p>{msg}</p>
+      <%!-- A row inside: show/1 displays the flash itself as a block. --%>
+      <div class="flash-body">
+        <.icon :if={@kind == :info} name="hero-information-circle-mini" class="flash-icon" />
+        <.icon :if={@kind == :error} name="hero-exclamation-circle-mini" class="flash-icon" />
+        <div class="min-w-0 flex-1">
+          <p :if={@title} class="flash-title">{@title}</p>
+          <p class="flash-message">{msg}</p>
         </div>
-        <div class="flex-1" />
-        <button type="button" class="group self-start cursor-pointer" aria-label="close">
-          <.icon name="hero-x-mark" class="size-5 opacity-40 group-hover:opacity-70" />
+        <button type="button" class="flash-close" aria-label="close">
+          <.icon name="hero-x-mark-micro" class="size-4" />
         </button>
       </div>
     </div>

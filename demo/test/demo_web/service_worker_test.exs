@@ -48,6 +48,9 @@ defmodule DemoWeb.ServiceWorkerTest do
       )
 
     assert "/favicon.ico" in precache
+    # The self-hosted fonts, so a page opened offline keeps its type.
+    assert "/fonts/source-sans-3-latin.woff2" in precache
+    assert "/fonts/source-code-pro-latin.woff2" in precache
 
     for url <- precache do
       assert conn |> recycle() |> get(url) |> Map.fetch!(:status) == 200, "#{url} is not served"

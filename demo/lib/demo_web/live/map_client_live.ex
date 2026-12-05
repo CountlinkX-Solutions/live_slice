@@ -60,65 +60,64 @@ defmodule DemoWeb.MapClientLive do
   @impl Phoenix.LiveView
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} active={:map_client}>
+    <Layouts.app flash={@flash} active={:map_client} wide>
       <LiveSlice.bridge id="map-store" module={__MODULE__} />
 
-      <Layouts.page_header page={:map_client}>
-        <p id="client-table-note">
+      <Layouts.intro page={:map_client}>
+        <:lede id="client-table-note">
           This page sends nothing to the server on a pan, zoom, layer toggle or selection: the
           table is computed in your browser from the tiles the map loaded, while
-          <.link
-            navigate={~p"/"}
-            class="link link-primary"
-          >Map (server table)</.link>
+          <.link navigate={~p"/"}>Map (server table)</.link>
           sends every pan and layer toggle and gets the rows back.
-        </p>
-        <p>
-          Watch the mirror events counter stay put, and the time each pass over the loaded points
-          takes, under the table. Moving between the two map pages keeps the viewport, the layers
-          and the selection.
-        </p>
-      </Layouts.page_header>
+        </:lede>
+        <:step>
+          Pan, zoom, turn a layer off or select a row, and watch the mirror events counter stay put.
+        </:step>
+        <:step>Watch the time each pass over the loaded points takes, above the table.</:step>
+        <:step>
+          Go to Map (server table) and back: moving between the two map pages keeps the viewport,
+          the layers and the selection.
+        </:step>
+      </Layouts.intro>
 
-      <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div
-          id="map"
-          phx-hook="FeatureMap"
+      <Layouts.example tall>
+        <DemoWeb.MapComponents.version_control version={@version} />
+
+        <div id="map" phx-hook="FeatureMap" phx-update="ignore" class="example-main example-map">
+        </div>
+
+        <DemoWeb.MapComponents.side_panel categories={@categories} />
+
+        <%!-- Drawn by the hook from the store; the server renders it once. --%>
+        <section
+          id="client-table"
+          phx-hook="ClientFeatureTable"
           phx-update="ignore"
-          class="h-[60vh] min-h-80 w-full overflow-hidden rounded-box border border-base-300 bg-base-100"
+          class="example-below"
+          aria-label="Features in view"
         >
-        </div>
+          <div class="example-caption">
+            <%!-- The hook replaces this text, so it is written without spaces around it. --%>
+            <p data-role="summary" phx-no-format>Waiting for the map viewport.</p>
+            <p data-role="timing" class="tabular-nums"></p>
+          </div>
+          <div class="table-scroll">
+            <table class="table table-sm data-table">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody data-role="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </Layouts.example>
 
-        <DemoWeb.MapComponents.side_panel categories={@categories} version={@version} />
-      </div>
-
-      <%!-- Drawn by the hook from the store; the server renders it once. --%>
-      <section
-        id="client-table"
-        phx-hook="ClientFeatureTable"
-        phx-update="ignore"
-        class="mt-6 space-y-3"
-        aria-label="Features in view"
-      >
-        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <%!-- The hook replaces this text, so it is written without spaces around it. --%>
-          <p data-role="summary" class="text-sm text-base-content/80" phx-no-format>Waiting for the map viewport.</p>
-          <p data-role="timing" class="text-xs tabular-nums text-base-content/65"></p>
-        </div>
-        <div class="panel overflow-x-auto">
-          <table class="table table-sm data-table">
-            <thead>
-              <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Category</th>
-                <th>Value</th>
-              </tr>
-            </thead>
-            <tbody data-role="rows"></tbody>
-          </table>
-        </div>
-      </section>
+      <Layouts.calls page={:map_client} />
     </Layouts.app>
     """
   end

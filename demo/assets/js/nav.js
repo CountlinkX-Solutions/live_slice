@@ -1,14 +1,33 @@
-// The header's navigation scrolls sideways on a narrow screen
-// (DemoWeb.Layouts.app), so the link of the current page can start out of
-// view. This scrolls the nav, not the page, just enough to show it.
-const MARGIN = 16;
+// The page navigation of DemoWeb.Layouts.app is a sidebar on a wide screen;
+// below the lg breakpoint it is a popover (#site-menu) that the Menu button of
+// the header opens. The browser closes the popover on Escape and on a click
+// outside it, and the next page replaces it once a live navigation has
+// loaded; this closes it as soon as one of its links is followed instead.
 
-export function revealCurrentLink(nav) {
-  const link = nav?.querySelector('[aria-current="page"]');
-  if (!link) return;
+/**
+ * Closes the open menu when a link in it is clicked. The listener is
+ * delegated to `root`, so the menu rendered again by each page needs no
+ * wiring.
+ *
+ * @param {Document | Element} root
+ * @param {string} [menuId] the id of the popover
+ * @returns {() => void} stops listening
+ */
+export function closeMenuOnNavigate(root, menuId = "site-menu") {
+  const onClick = (event) => {
+    const menu = event.target.closest?.("a[href]")?.closest(`#${menuId}`);
+    if (menu && isOpen(menu)) menu.hidePopover();
+  };
+  root.addEventListener("click", onClick);
+  return () => root.removeEventListener("click", onClick);
+}
 
-  const view = nav.getBoundingClientRect();
-  const box = link.getBoundingClientRect();
-  if (box.right > view.right) nav.scrollLeft += box.right - view.right + MARGIN;
-  else if (box.left < view.left) nav.scrollLeft -= view.left - box.left + MARGIN;
+// Shown as a popover: never true for the sidebar of a wide screen, nor in a
+// browser without the popover API.
+function isOpen(menu) {
+  try {
+    return menu.matches(":popover-open");
+  } catch {
+    return false;
+  }
 }

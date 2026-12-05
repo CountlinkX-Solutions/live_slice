@@ -123,7 +123,7 @@ Add the dependency from Hex:
 defp deps do
   [
     {:live_slice, "~> 0.2.1"}
-    # or a release tag: {:live_slice, github: "roger120981/live_slice", tag: "v0.2.1"}
+    # or a release tag: {:live_slice, github: "CountlinkX-Solutions/live_slice", tag: "v0.2.1"}
     # or a local checkout: {:live_slice, path: "../live_slice"}
   ]
 end
@@ -206,8 +206,8 @@ The JavaScript tests of collaborative keys sync real Yjs documents with the refe
 ## Contributing
 
 Bug reports and pull requests are welcome; see
-[CONTRIBUTING.md](https://github.com/roger120981/live_slice/blob/main/CONTRIBUTING.md). Report security issues
-privately, as [SECURITY.md](https://github.com/roger120981/live_slice/blob/main/SECURITY.md) describes.
+[CONTRIBUTING.md](https://github.com/CountlinkX-Solutions/live_slice/blob/main/CONTRIBUTING.md). Report security issues
+privately, as [SECURITY.md](https://github.com/CountlinkX-Solutions/live_slice/blob/main/SECURITY.md) describes.
 
 ## License
 

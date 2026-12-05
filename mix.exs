@@ -2,7 +2,7 @@ defmodule LiveSlice.MixProject do
   use Mix.Project
 
   @version "0.2.1"
-  @source_url "https://github.com/roger120981/live_slice"
+  @source_url "https://github.com/CountlinkX-Solutions/live_slice"
 
   def project do
     [

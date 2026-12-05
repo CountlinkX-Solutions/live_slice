@@ -13,7 +13,7 @@ You need Elixir 1.16 or later, and Node.js with npm. CI runs Erlang/OTP 26.2.3, 
 Node.js 24.19.0 (see `.github/workflows/ci.yml`).
 
 ```sh
-git clone https://github.com/roger120981/live_slice.git
+git clone https://github.com/CountlinkX-Solutions/live_slice.git
 cd live_slice
 mix deps.get
 npm install

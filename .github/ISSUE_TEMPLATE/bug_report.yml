@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Do not use this form for a security issue: report it privately, as
-        [SECURITY.md](https://github.com/roger120981/live_slice/blob/main/SECURITY.md) describes.
+        [SECURITY.md](https://github.com/CountlinkX-Solutions/live_slice/blob/main/SECURITY.md) describes.
 
   - type: input
     id: version

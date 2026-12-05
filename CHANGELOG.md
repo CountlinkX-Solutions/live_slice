@@ -295,7 +295,7 @@ changes listed under 0.2.0.
 - `live_slice/sw` and `live_slice/offline` with `LiveSlice.ServiceWorker`: a service worker and an offline
   mount for an offline cold start.
 
-[Unreleased]: https://github.com/roger120981/live_slice/compare/v0.2.1...main
-[0.2.1]: https://github.com/roger120981/live_slice/tree/v0.2.1
-[0.2.0]: https://github.com/roger120981/live_slice/tree/v0.2.0
-[0.1.0]: https://github.com/roger120981/live_slice/tree/75e5f14
+[Unreleased]: https://github.com/CountlinkX-Solutions/live_slice/compare/v0.2.1...main
+[0.2.1]: https://github.com/CountlinkX-Solutions/live_slice/tree/v0.2.1
+[0.2.0]: https://github.com/CountlinkX-Solutions/live_slice/tree/v0.2.0
+[0.1.0]: https://github.com/CountlinkX-Solutions/live_slice/tree/75e5f14

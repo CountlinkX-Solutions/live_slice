@@ -16,13 +16,13 @@
     "yjs",
     "maplibre"
   ],
-  "homepage": "https://github.com/roger120981/live_slice#readme",
+  "homepage": "https://github.com/CountlinkX-Solutions/live_slice#readme",
   "bugs": {
-    "url": "https://github.com/roger120981/live_slice/issues"
+    "url": "https://github.com/CountlinkX-Solutions/live_slice/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/roger120981/live_slice.git"
+    "url": "git+https://github.com/CountlinkX-Solutions/live_slice.git"
   },
   "license": "MIT",
   "type": "module",

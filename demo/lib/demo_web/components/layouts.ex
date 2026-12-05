@@ -21,8 +21,8 @@ defmodule DemoWeb.Layouts do
 
   alias DemoWeb.Pages
 
-  @guides_url "https://github.com/roger120981/live_slice/tree/main/guides"
-  @repository_url "https://github.com/roger120981/live_slice"
+  @guides_url "https://github.com/CountlinkX-Solutions/live_slice/tree/main/guides"
+  @repository_url "https://github.com/CountlinkX-Solutions/live_slice"
 
   @doc "The version of live_slice the demo runs, from its application spec."
   def library_version, do: to_string(Application.spec(:live_slice, :vsn))

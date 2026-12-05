@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        The [Known limits](https://github.com/roger120981/live_slice/blob/main/guides/known-limits.md) guide
+        The [Known limits](https://github.com/CountlinkX-Solutions/live_slice/blob/main/guides/known-limits.md) guide
         lists what the library does not do today, and why.
 
   - type: textarea

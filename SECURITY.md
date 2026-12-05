@@ -16,7 +16,7 @@ Do not open a public issue, pull request or discussion for a vulnerability.
 
 Report it privately through GitHub's private vulnerability reporting: on the repository's **Security** tab,
 choose **Report a vulnerability**, or open
-<https://github.com/roger120981/live_slice/security/advisories/new>.
+<https://github.com/CountlinkX-Solutions/live_slice/security/advisories/new>.
 
 Include what you can of:
 

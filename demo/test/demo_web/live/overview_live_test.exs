@@ -75,8 +75,8 @@ defmodule DemoWeb.OverviewLiveTest do
       hrefs = html |> query("#site-menu a[href^=https]") |> LazyHTML.attribute("href")
 
       assert hrefs == [
-               "https://github.com/roger120981/live_slice/tree/main/guides",
-               "https://github.com/roger120981/live_slice"
+               "https://github.com/CountlinkX-Solutions/live_slice/tree/main/guides",
+               "https://github.com/CountlinkX-Solutions/live_slice"
              ]
     end
   end

@@ -1,0 +1,63 @@
+{
+  "count": 5,
+  "columns": {
+    "id": [
+      1,
+      2,
+      4294967295,
+      0,
+      42
+    ],
+    "label": [
+      "Lisbon",
+      "Zürich ⛰",
+      "",
+      "🌍 world",
+      "naïve"
+    ],
+    "level": [
+      0,
+      255,
+      7,
+      1,
+      128
+    ],
+    "kind": [
+      "sensor",
+      "camera",
+      "sensor",
+      "beacon",
+      "camera"
+    ],
+    "temp": [
+      -12,
+      31,
+      -2147483648,
+      2147483647,
+      0
+    ],
+    "lon": [
+      -9.14,
+      2.35,
+      139.69,
+      -180.0,
+      180
+    ],
+    "lat": [
+      38.72,
+      48.86,
+      35.69,
+      -85.0,
+      85
+    ]
+  },
+  "types": {
+    "id": "uint32",
+    "label": "utf8",
+    "level": "uint8",
+    "kind": "dict",
+    "temp": "int32",
+    "lon": "float64",
+    "lat": "float32"
+  }
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/roger120981/live_slice/security/advisories/new
+    about: Report security issues privately, not in a public issue.
+  - name: Documentation
+    url: https://github.com/roger120981/live_slice#guides
+    about: The README and the guides answer most questions about setup and behaviour.

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <%!-- Read by app.js: register the service worker, or remove one registered earlier. --%>
+    <meta name="service-worker" content={if service_worker?(), do: "enabled", else: "disabled"} />
+    <.live_title default="live_slice demo" suffix=" · live_slice demo" phx-no-format>{assigns[:page_title]}</.live_title>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <%!-- CSS imported by app.js (maplibre-gl), emitted by esbuild next to it --%>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/js/app.css"} />
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
+    </script>
+    <script>
+      (() => {
+        const systemTheme = () => matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+        const setTheme = (theme) => {
+          if (theme === "system") {
+            localStorage.removeItem("phx:theme");
+            document.documentElement.setAttribute("data-theme", systemTheme());
+            document.documentElement.setAttribute("data-theme-source", "system");
+          } else {
+            localStorage.setItem("phx:theme", theme);
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.setAttribute("data-theme-source", "user");
+          }
+        };
+        if (!document.documentElement.hasAttribute("data-theme")) {
+          setTheme(localStorage.getItem("phx:theme") || "system");
+        }
+        window.addEventListener("storage", (e) => e.key === "phx:theme" && setTheme(e.newValue || "system"));
+        
+        window.addEventListener("phx:set-theme", (e) => setTheme(e.target.dataset.phxTheme));
+
+        matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+          if (document.documentElement.getAttribute("data-theme-source") === "system") {
+            document.documentElement.setAttribute("data-theme", systemTheme());
+          }
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <%!--
+      Outside the LiveView, so no patch touches them. The banner shows while
+      the offline mount of live_slice runs hooks on a page the LiveView has
+      not joined (the root element then has data-live-slice-offline, see
+      app.css); the notice shows when a new service worker version waits.
+    --%>
+    <div
+      id="offline-banner"
+      role="status"
+      class="border-b border-warning/40 bg-warning/15 px-4 py-2 text-center text-sm"
+    >
+      <strong class="font-semibold">Offline.</strong>
+      This page shows the data saved in this browser. Changes wait here until the server is back.
+    </div>
+    {@inner_content}
+    <div id="sw-update" class="toast toast-end" hidden>
+      <div class="alert border-base-300 bg-base-100 text-sm shadow-lg">
+        <span>A new version of the demo is ready.</span>
+        <button type="button" class="btn btn-sm btn-primary" data-action="activate-update">
+          Reload
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

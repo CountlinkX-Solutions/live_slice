@@ -1,0 +1,29 @@
+name: Feature request
+description: A problem live_slice could solve, or solve better.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [Known limits](https://github.com/roger120981/live_slice/blob/main/guides/known-limits.md) guide
+        lists what the library does not do today, and why.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you are trying to do, on what kind of page, and where live_slice gets in the way.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The behaviour or API you have in mind, if any.
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround
+      description: How you handle it today, if you do.

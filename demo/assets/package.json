@@ -1,0 +1,16 @@
+{
+  "name": "live_slice_demo_assets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "live_slice": "file:../..",
+    "maplibre-gl": "6.18.0",
+    "yjs": "13.6.33"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1"
+  }
+}

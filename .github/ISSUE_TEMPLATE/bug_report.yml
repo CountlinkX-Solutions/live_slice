@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in live_slice does not behave as its documentation says.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not use this form for a security issue: report it privately, as
+        [SECURITY.md](https://github.com/roger120981/live_slice/blob/main/SECURITY.md) describes.
+
+  - type: input
+    id: version
+    attributes:
+      label: live_slice version
+      description: The release tag or commit you use.
+      placeholder: v0.2.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Elixir, Erlang/OTP and Phoenix LiveView versions, and the browser and its version.
+      placeholder: |
+        Elixir 1.16.2, Erlang/OTP 26.2.3, Phoenix LiveView 1.2.15
+        Firefox 140 on Linux
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: >-
+        What you did, what you expected and what happened instead. Include the browser console errors
+        and the server logs.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: >-
+        The store definition, the hook and the LiveView, a failing test (live_slice/testing runs stores,
+        bridges and collaborative keys in Node), or a link to a small repository.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: conditions
+    attributes:
+      label: Conditions
+      description: Check what applies when the problem shows.
+      options:
+        - label: Offline, or while reconnecting
+        - label: Several tabs open on the same store
+        - label: Service worker (offline cold start)
+        - label: Collaborative keys (Yjs)
+        - label: Large data (live_slice/data) or the MapLibre binding

@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "bytes": 2486,
+      "sha256": "927a596f4186b8b496267754b6f29f07fedb12b4d2b9eb69119ab502ed7168e1",
+      "index_bytes": 1,
+      "entries": 256,
+      "records": 258
+    },
+    {
+      "bytes": 2754,
+      "sha256": "a8746be29cbf59d9f1ab8d5e60d726a62a65913ace767abf4e85bdefb297d0f8",
+      "index_bytes": 2,
+      "entries": 257,
+      "records": 259
+    },
+    {
+      "bytes": 840896,
+      "sha256": "842223001c84aa23d940de89d83bf3b0c7a8c94d7d5e1dd0e3925af424f7cc3d",
+      "index_bytes": 2,
+      "entries": 65536,
+      "records": 65538
+    },
+    {
+      "bytes": 971988,
+      "sha256": "f6a541d922c09ecc52dc9d9ffa7a81916674107236ef1f66da58b9a85d8235f6",
+      "index_bytes": 4,
+      "entries": 65537,
+      "records": 65539
+    }
+  ]
+}

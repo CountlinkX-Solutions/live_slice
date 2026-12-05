@@ -1,0 +1,50 @@
+{
+  "name": "live_slice",
+  "version": "0.2.0",
+  "description": "A client-side store for Phoenix LiveView hooks with a server binding.",
+  "keywords": [
+    "phoenix",
+    "liveview",
+    "phoenix-liveview",
+    "elixir",
+    "hooks",
+    "store",
+    "state",
+    "offline",
+    "indexeddb",
+    "crdt",
+    "yjs",
+    "maplibre"
+  ],
+  "homepage": "https://github.com/roger120981/live_slice#readme",
+  "bugs": {
+    "url": "https://github.com/roger120981/live_slice/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/roger120981/live_slice.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "assets/js/live_slice/index.js",
+  "exports": {
+    ".": "./assets/js/live_slice/index.js",
+    "./maplibre": "./assets/js/live_slice/maplibre.js",
+    "./data": "./assets/js/live_slice/data.js",
+    "./sw": "./assets/js/live_slice/sw.js",
+    "./offline": "./assets/js/live_slice/offline.js",
+    "./crdt": "./assets/js/live_slice/crdt.js",
+    "./testing": "./assets/js/live_slice/testing.js"
+  },
+  "files": [
+    "assets/js/live_slice",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test \"assets/test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1",
+    "yjs": "13.6.33"
+  }
+}

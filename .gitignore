@@ -1,0 +1,16 @@
+# Elixir build artifacts
+/_build/
+/deps/
+/cover/
+/doc/
+*.ez
+erl_crash.dump
+/tmp/
+
+# Node
+/node_modules/
+npm-debug.log*
+
+# Package tarballs (mix hex.build, npm pack)
+/live_slice-*.tar
+/live_slice-*.tgz

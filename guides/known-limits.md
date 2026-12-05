@@ -1,6 +1,6 @@
 # Known limits
 
-- Prototype: not published on Hex or npm, and the API may change.
+- Prototype: the API may change between releases. Published on Hex, not on npm.
 - Conflicts are detected only for actions that declare `base` and handlers that compare `meta.base` (see
   [Conflicts](conflicts.md)); every other call is accepted or refused on its own, last write wins. A conflict
   is resolved by the server's state, and by an optional resolver that sends the call again; nothing is merged.

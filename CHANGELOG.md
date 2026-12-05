@@ -3,7 +3,8 @@
 All notable changes to live_slice are recorded in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html): before 1.0, a minor version may break the API.
-Releases are git tags (`v0.2.1`); the library is not published on Hex or npm.
+Releases are published on [Hex](https://hex.pm/packages/live_slice) and tagged in git (`v0.2.1`); the library is
+not published on npm.
 
 ## [Unreleased]
 
